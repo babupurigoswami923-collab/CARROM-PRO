@@ -6,29 +6,27 @@
 <title>VK Carrom - Disc Pool</title>
 <style>
   :root {
-    --wood-top: #9e6b43;
-    --wood-dark: #2b1207;
+    --wood-top: #a67249;
+    --wood-dark: #291107;
     --wood-mid: #4d2411;
-    --wood-panel: #3c1b0d;
-    --terracotta: #7d2f18;
+    --wood-panel: #3b1a0c;
     --gold: #ffcc33;
     --gold-deep: #d48800;
     --green: #4cd137;
-    --green-dark: #1f7a1f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, #8f351b 0%, #3b1207 100%);
+    background: radial-gradient(circle at 50% 35%, #8c3319 0%, #381106 100%);
     color: #fff;
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     display: flex; flex-direction: column; align-items: center;
   }
 
-  /* TOP WOODEN BAR */
+  /* TOP WOODEN HEADER */
   .top-bar {
     width: 100%; max-width: 480px; height: 54px; flex-shrink: 0;
-    background: linear-gradient(180deg, #b07c52 0%, #6e4222 100%);
+    background: linear-gradient(180deg, #b58056 0%, #6e4222 100%);
     border-bottom: 3px solid #240e05;
     padding: 4px 10px;
     display: flex; justify-content: space-between; align-items: center;
@@ -38,7 +36,7 @@
   .top-left { display: flex; align-items: center; gap: 6px; }
   .avatar-box {
     width: 42px; height: 42px; border-radius: 8px;
-    border: 2.5px solid var(--gold); background: #2c3e50;
+    border: 2.5px solid #e67e22; background: #2c3e50;
     position: relative; display: flex; align-items: center; justify-content: center;
     font-size: 22px; cursor: pointer; box-shadow: inset 0 0 6px rgba(0,0,0,0.6);
   }
@@ -98,7 +96,7 @@
     border: 1.5px solid #fff;
   }
 
-  /* CARROM PASS & SPIN ROW */
+  /* CARROM PASS + GIFT + SPIN + NO ADS */
   .pass-row {
     display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
   }
@@ -110,16 +108,18 @@
     padding: 0 12px; cursor: pointer;
     box-shadow: 0 4px 10px rgba(0,0,0,0.5);
   }
-  .pass-banner span.title { font-weight: 900; font-size: 14px; color: #ffe066; letter-spacing: 0.5px; }
-  .pass-banner span.timer { font-size: 11px; font-weight: 800; background: rgba(0,0,0,0.45); padding: 3px 7px; border-radius: 8px; }
+  .pass-banner span.title { font-weight: 900; font-size: 13px; color: #ffe066; }
+  .pass-banner span.timer { font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.45); padding: 3px 7px; border-radius: 8px; }
+  .side-badges { display: flex; gap: 6px; align-items: center; }
   .spin-btn {
-    width: 48px; height: 48px; border-radius: 50%;
+    width: 46px; height: 46px; border-radius: 50%;
     background: conic-gradient(#e74c3c 0 60deg, #f1c40f 60deg 120deg, #2ecc71 120deg 180deg, #3498db 180deg 240deg, #9b59b6 240deg 300deg, #e67e22 300deg 360deg);
     border: 2.5px solid var(--gold);
     display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px #000;
-    cursor: pointer; flex-shrink: 0; box-shadow: 0 3px 8px rgba(0,0,0,0.6);
+    font-size: 9px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px #000;
+    cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.6);
   }
+  .spin-btn.used { filter: grayscale(0.8); opacity: 0.7; }
 
   /* 3 WIDE STACKED PLAY BANNERS (EXACT MATCH TO SCREENSHOT) */
   .play-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
@@ -140,12 +140,12 @@
     text-shadow: 0 2px 4px rgba(0,0,0,0.65);
   }
   .mini-board-art {
-    width: 66px; height: 56px; border-radius: 10px;
+    width: 68px; height: 56px; border-radius: 10px;
     background: #e6c39c; border: 3px solid #4a2311;
     transform: rotate(-10deg);
     display: flex; align-items: center; justify-content: center;
     box-shadow: -4px 4px 10px rgba(0,0,0,0.45);
-    font-size: 22px;
+    font-size: 20px; font-weight: 900; color: #2b1207;
   }
 
   /* 4 CHEST SLOTS */
@@ -162,6 +162,11 @@
   .chest-slot.filled {
     background: linear-gradient(180deg, #7a4626, #3c1b0d);
     border: 2px solid var(--gold); color: #fff;
+    animation: pulseGold 1.5s infinite;
+  }
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 4px rgba(255,204,51,0.3); }
+    50% { box-shadow: 0 0 12px rgba(255,204,51,0.85); }
   }
 
   /* BOTTOM 5-TAB NAVIGATION */
@@ -182,7 +187,7 @@
   }
   .nav-btn span.ico { font-size: 19px; margin-bottom: 1px; }
 
-  /* EQUIPMENT SCREEN (3-COLUMN CARDS + LIVE PREVIEW) */
+  /* EQUIPMENT SCREEN */
   .col-power-card {
     background: #3c1b0d; border: 2px solid #d49b27; border-radius: 12px;
     padding: 8px 12px; margin-bottom: 8px;
@@ -205,16 +210,16 @@
   .eq-tab.active { background: #7d4525; color: #fff; border-bottom: 2px solid var(--gold); }
 
   .live-preview-box {
-    height: 76px; background: #4d2411; border: 1.5px solid #8c5230;
-    border-radius: 10px; margin-bottom: 8px; padding: 0 16px;
-    display: flex; align-items: center; justify-content: space-between;
+    min-height: 82px; background: #4d2411; border: 1.5px solid #8c5230;
+    border-radius: 10px; margin-bottom: 8px; padding: 8px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
   .rarity-card {
     border-radius: 12px; padding: 8px 5px; text-align: center;
     border: 2px solid rgba(255,255,255,0.2); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    min-height: 145px; position: relative;
+    min-height: 150px; position: relative;
   }
   .rarity-card.mythic { background: linear-gradient(180deg, #4b1475 0%, #24083b 100%); border-color: #c56cf0; }
   .rarity-card.legendary { background: linear-gradient(180deg, #16539e 0%, #0a2852 100%); border-color: #4bcffa; }
@@ -226,7 +231,7 @@
     margin-top: 4px;
   }
   .stat-segs { display: flex; gap: 2px; }
-  .seg { width: 11px; height: 11px; background: #1f0d06; border-radius: 2px; }
+  .seg { width: 10px; height: 10px; background: #1f0d06; border-radius: 2px; }
   .seg.on { background: #4cd137; }
 
   /* ARENA CAROUSEL, VS & WINNER */
@@ -256,7 +261,7 @@
     font-size: 40px; margin: 0 auto 6px;
   }
 
-  /* MATCH SCREEN (DARK TERRACOTTA + DUAL SLIDERS + WOOD BOARD) */
+  /* MATCH SCREEN (100% MATCH TO 1000032267_2.jpg) */
   #matchScreen {
     padding: 6px 8px; justify-content: space-between;
     background: radial-gradient(circle at center, #782214 0%, #360c06 100%);
@@ -266,33 +271,40 @@
   }
   .hud-side { display: flex; flex-direction: column; align-items: center; width: 92px; position: relative; }
   .hud-av {
-    width: 44px; height: 44px; border-radius: 10px; border: 3px solid #d49b27;
-    background: #2c3e50; display: flex; align-items: center; justify-content: center; font-size: 22px;
+    width: 46px; height: 46px; border-radius: 10px; border: 3px solid #3498db;
+    background: linear-gradient(180deg, #2980b9, #1a5276);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
   }
-  .hud-av.turn { border-color: #4cd137; box-shadow: 0 0 12px #4cd137; }
+  .hud-av.p2 {
+    border-color: #e67e22;
+    background: linear-gradient(180deg, #e67e22, #935116);
+  }
+  .hud-av.turn { box-shadow: 0 0 14px #4cd137; border-color: #4cd137; }
   .fs-bar {
     display: flex; align-items: center; gap: 8px;
-    background: rgba(0,0,0,0.45); padding: 5px 12px; border-radius: 16px;
-    font-size: 13px; font-weight: 900;
+    padding: 4px 10px; font-size: 14px; font-weight: 900;
   }
-  .mini-disc { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; }
+  .mini-disc { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: middle; border: 1.5px solid rgba(255,255,255,0.4); }
 
-  /* DUAL WOODEN STRIKER SLIDER TRACKS (TOP & BOTTOM) */
+  /* DUAL WOODEN STRIKER SLIDER TRACKS WITH MANDALA STRIKER KNOB */
   .slider-track-wrap {
-    width: 72%; max-width: 310px; height: 28px; margin: 3px auto;
+    width: 74%; max-width: 315px; height: 28px; margin: 2px auto;
     background: linear-gradient(180deg, #421b0c 0%, #6e351a 100%);
     border: 2px solid #9e623c; border-radius: 14px;
     box-shadow: inset 0 3px 6px rgba(0,0,0,0.75);
-    display: flex; align-items: center; padding: 0 8px; position: relative;
+    display: flex; align-items: center; padding: 0 6px; position: relative;
   }
   .slider-track-wrap input[type=range] {
-    width: 100%; accent-color: var(--gold); cursor: pointer; height: 22px;
+    width: 100%; height: 26px; opacity: 0; cursor: pointer; z-index: 5;
   }
-  .bot-knob {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: radial-gradient(circle, #fff 40%, #d49b27 100%);
-    border: 2px solid #8c261c; position: absolute; left: 50%; transform: translateX(-50%);
-    transition: left 0.25s;
+  .mandala-knob {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: radial-gradient(circle, #fff8dc 55%, #e6b87d 100%);
+    border: 2px solid #b5651d;
+    position: absolute; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: #c0392b; pointer-events: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.6);
   }
 
   .board-holder {
@@ -301,7 +313,7 @@
   }
   canvas {
     display: block; border-radius: 18px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.8);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.85);
     touch-action: none;
   }
 
@@ -322,14 +334,14 @@
   }
   .chat-drawer.open { display: block; }
   .chat-bubble {
-    position: absolute; top: 44px; background: #fff; color: #000;
+    position: absolute; top: 46px; background: #fff; color: #000;
     padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 800;
     white-space: nowrap; z-index: 30; display: none;
   }
 
   /* MODAL & BACK BTN */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    position: fixed; inset: 0; background: rgba(0,0,0,0.82);
     display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
   }
   .modal-bg.active { display: flex; }
@@ -362,7 +374,7 @@
   <div class="top-bar" id="topHeader">
     <div class="top-left">
       <div class="avatar-box" id="hdrAvatar" onclick="openProfile()">🤠<div class="lvl-badge" id="hdrLvl">2</div></div>
-      <div class="hdr-icon" onclick="showToast('Audio & 60FPS Physics Enabled')">⚙️</div>
+      <div class="hdr-icon" onclick="showToast('Audio & 60FPS Physics Active')">⚙️</div>
     </div>
     <div class="curr-group">
       <div class="curr-pill">
@@ -378,11 +390,11 @@
 
   <div class="toast" id="toast">Toast</div>
 
-  <!-- 1. HOME SCREEN -->
+  <!-- 1. HOME SCREEN (EXACT MATCH TO 1000032265_2.jpg) -->
   <div class="screen active" id="homeScreen">
     <div class="quick-row">
       <div class="q-card" onclick="openFreeRewards()">
-        <div class="qt">🎁 Free Rewards</div>
+        <div class="qt">🪙 Free Rewards</div>
         <div class="qs">Collect Now!</div>
         <div class="red-dot" id="freeBadge">4</div>
       </div>
@@ -393,7 +405,7 @@
       </div>
       <div class="q-card" onclick="showToast('Leaderboards: Ends in 14h 09m')">
         <div class="qt">📊 Leaderboards</div>
-        <div class="qs">Top Rewards</div>
+        <div class="qs">Ends in: 14h 09m</div>
       </div>
     </div>
 
@@ -402,7 +414,9 @@
         <span class="title">🛡️ CARROM PASS</span>
         <span class="timer">🕒 02d 08h</span>
       </div>
-      <div class="spin-btn" onclick="spinWheel()">SPIN</div>
+      <div class="side-badges">
+        <div class="spin-btn" id="spinBtn" onclick="spinWheel()">SPIN</div>
+      </div>
     </div>
 
     <!-- 3 WIDE STACKED PLAY BANNERS -->
@@ -417,11 +431,11 @@
       </div>
       <div class="play-banner orange" onclick="openArenas('freestyle')">
         <h2>Play<br>Freestyle</h2>
-        <div class="mini-board-art" style="font-size:15px; font-weight:900; color:#2b1207;">50•20</div>
+        <div class="mini-board-art" style="font-size:15px;">8 • 2</div>
       </div>
     </div>
 
-    <!-- 4 CHEST SLOTS -->
+    <!-- 4 CHEST SLOTS (TAP TO OPEN POPUP) -->
     <div class="chest-row" id="chestRow"></div>
   </div>
 
@@ -469,7 +483,7 @@
       <div class="vs-row">
         <div style="text-align:center;">
           <div class="vs-frame" id="vsAv1">🤠</div>
-          <div style="font-weight:800; font-size:13px;" id="vsName1">VK_Pro</div>
+          <div style="font-weight:800; font-size:13px;" id="vsName1">Guest_969862847</div>
         </div>
         <div style="font-size:36px; font-weight:900; color:var(--gold);">VS</div>
         <div style="text-align:center;">
@@ -489,7 +503,7 @@
         <div style="text-align:center;">
           <div style="color:var(--gold); font-weight:900; font-size:18px;">Winner</div>
           <div class="vs-frame" id="winAv1">🤠</div>
-          <div style="font-weight:800; font-size:13px;" id="winName1">VK_Pro</div>
+          <div style="font-weight:800; font-size:13px;" id="winName1">Guest_969862847</div>
         </div>
         <div style="font-size:36px; font-weight:900; color:var(--gold);">VS</div>
         <div style="text-align:center;">
@@ -511,25 +525,30 @@
     <button class="back-sq" onclick="navTo('homeScreen')">⬅</button>
   </div>
 
-  <!-- 5. PROFILE SCREEN -->
+  <!-- 5. PROFILE SCREEN (EXACT MATCH TO 1000032250_2.jpg) -->
   <div class="screen" id="profileScreen">
-    <div class="col-power-card">
-      <div class="vs-frame" style="width:60px; height:60px; margin:0;" id="profAv">🤠</div>
+    <div style="font-size:20px; font-weight:900; margin-bottom:6px;">Profile</div>
+    <div class="col-power-card" style="background:#4d1912;">
+      <div class="vs-frame" style="width:62px; height:62px; margin:0;" id="profAv">🤠</div>
       <div style="flex:1;">
-        <div>🇮🇳 <input id="nameInput" value="VK_Pro" onchange="app.name=this.value" style="background:rgba(0,0,0,0.4); border:1px solid #a86b3e; color:#fff; font-weight:800; padding:3px 6px; border-radius:6px; width:130px;"></div>
-        <div style="font-size:12px; color:var(--gold); margin-top:4px;">Rank: Beginner • Level <span id="profLvl">2</span></div>
+        <div>🇮🇳 <input id="nameInput" value="Guest_969862847" onchange="app.name=this.value" style="background:rgba(0,0,0,0.4); border:1px solid #a86b3e; color:#fff; font-weight:800; padding:3px 6px; border-radius:6px; width:145px;"></div>
+        <div style="font-size:12px; color:var(--gold); margin-top:4px;">Rank: Beginner</div>
+        <div class="cp-bar-wrap" style="margin-top:4px; height:12px;">
+          <div class="cp-bar-fill" style="width:68%;"></div>
+          <div class="cp-bar-text">68/100</div>
+        </div>
       </div>
     </div>
     <div class="eq-tabs">
-      <button class="eq-tab active" onclick="renderProfTab('info', this)">Info</button>
-      <button class="eq-tab" onclick="renderProfTab('avatars', this)">Avatars</button>
+      <button class="eq-tab" onclick="renderProfTab('info', this)">Info</button>
+      <button class="eq-tab active" onclick="renderProfTab('avatars', this)">Avatars</button>
       <button class="eq-tab" onclick="renderProfTab('frames', this)">Frames</button>
     </div>
     <div id="profBody" style="flex:1; overflow-y:auto;"></div>
     <button class="back-sq" style="margin-top:6px;" onclick="navTo('homeScreen')">⬅</button>
   </div>
 
-  <!-- 6. EQUIPMENT SCREEN -->
+  <!-- 6. EQUIPMENT SCREEN (EXACT MATCH TO 1000032266_2, 1000032248_3, 1000032247_2) -->
   <div class="screen" id="equipScreen">
     <div class="col-power-card">
       <div>
@@ -537,8 +556,8 @@
         <div style="font-size:10px; color:#f5cba7;">Upgrade to unlock powers!</div>
       </div>
       <div class="cp-bar-wrap">
-        <div class="cp-bar-fill" id="cpFill"></div>
-        <div class="cp-bar-text" id="cpText">7/20</div>
+        <div class="cp-bar-fill" id="cpFill" style="width:20%;"></div>
+        <div class="cp-bar-text" id="cpText">4/20</div>
       </div>
       <div style="width:32px; height:32px; border-radius:50%; background:#163059; border:2px solid #4cd137; display:flex; align-items:center; justify-content:center; font-weight:900;">2</div>
     </div>
@@ -554,34 +573,36 @@
     <div id="equipBody" style="flex:1; overflow-y:auto;"></div>
   </div>
 
-  <!-- 7. GAMEPLAY MATCH SCREEN (EXACT DARK RED + DUAL SLIDERS + WOOD BOARD) -->
+  <!-- 7. GAMEPLAY MATCH SCREEN (EXACT MATCH TO 1000032267_2.jpg) -->
   <div class="screen" id="matchScreen">
     <div class="match-hud">
       <div class="hud-side">
-        <div class="hud-av turn" id="mAv1">🤠</div>
-        <div style="font-size:11px; font-weight:800;" id="mName1">Player 1</div>
-        <div style="font-size:13px; font-weight:900; color:var(--gold);" id="mScore1">⚪ 9</div>
+        <div class="hud-av turn" id="mAv1">👤</div>
+        <div style="font-size:11px; font-weight:800; margin-top:2px;" id="mName1">Player 1</div>
+        <div style="font-size:15px; font-weight:900; color:#fff;" id="mScore1">0/160</div>
         <div class="chat-bubble" id="bub1">Great shot!</div>
       </div>
 
       <div class="fs-bar" id="centerHud">
-        <span>🪙 1000</span>
+        <span class="mini-disc" style="background:#c0392b;"></span> 50
+        <span class="mini-disc" style="background:#f7eedc;"></span> 10
+        <span class="mini-disc" style="background:#222;"></span> 20
       </div>
 
       <div class="hud-side">
-        <div class="hud-av" id="mAv2">🦁</div>
-        <div style="font-size:11px; font-weight:800;">Player 2</div>
-        <div style="font-size:13px; font-weight:900; color:var(--gold);" id="mScore2">⚫ 9</div>
+        <div class="hud-av p2" id="mAv2">👤</div>
+        <div style="font-size:11px; font-weight:800; margin-top:2px;">Player 2</div>
+        <div style="font-size:15px; font-weight:900; color:#fff;" id="mScore2">0/160</div>
         <div class="chat-bubble" id="bub2">Good luck!</div>
       </div>
     </div>
 
     <!-- TOP OPPONENT WOODEN SLIDER TRACK -->
     <div class="slider-track-wrap" id="topTrackWrap">
-      <div class="bot-knob" id="botKnob"></div>
+      <div class="mandala-knob" id="botKnob">✺</div>
     </div>
 
-    <!-- CENTER CARROM BOARD -->
+    <!-- CENTER BIRCH WOOD CARROM BOARD -->
     <div class="board-holder" id="boardHolder">
       <canvas id="boardCanvas" width="600" height="600"></canvas>
 
@@ -606,13 +627,14 @@
 
     <!-- BOTTOM PLAYER WOODEN SLIDER TRACK -->
     <div class="slider-track-wrap" id="botTrackWrap">
+      <div class="mandala-knob" id="playerKnob">✺</div>
       <input type="range" id="strikerSlider" min="150" max="450" value="300">
     </div>
 
     <!-- FOOTER CONTROLS -->
     <div class="match-footer">
       <button class="gold-circle-btn" onclick="document.getElementById('chatDrawer').classList.toggle('open')">💬</button>
-      <button class="gold-circle-btn" id="autoBtn" onclick="triggerAutoplay()" title="Autoplay Combo" style="width:auto; border-radius:20px; padding:0 14px; font-size:12px; font-weight:900;">⚡ AUTO SHOT</button>
+      <button class="gold-circle-btn" id="autoBtn" onclick="triggerAutoplay()" style="width:auto; border-radius:20px; padding:0 14px; font-size:12px; font-weight:900;">⚡ AUTO SHOT</button>
       <button class="gold-circle-btn" onclick="exitMatch()" title="Menu">☰</button>
     </div>
   </div>
@@ -626,7 +648,7 @@
     <div class="nav-btn" onclick="openFreeRewards()"><span class="ico">🛒</span>Shop</div>
   </div>
 
-  <!-- MODAL -->
+  <!-- MODAL (CHEST OPENING, FREE REWARDS, STRIKER INFO) -->
   <div class="modal-bg" id="modalBg">
     <div class="modal-card">
       <button class="close-x" onclick="document.getElementById('modalBg').classList.remove('active')">✕</button>
@@ -681,10 +703,10 @@ const SFX = {
 };
 
 /* =========================================================
-   2. APP STATE & DATA (MATCHING ALL SCREENSHOTS)
+   2. APP DATA & STATE (WITH SPIN LIMIT & CHEST UNLOCKING)
    ========================================================= */
 const app = {
-  name: 'VK_Pro',
+  name: 'Guest_969862847',
   avatar: '🤠',
   frameColor: '#e67e22',
   coins: 5777,
@@ -693,7 +715,8 @@ const app = {
   games: 2,
   streak: 2,
   totalWinnings: 1400,
-  mode: 'discpool',
+  spinUsed: false,
+  mode: 'freestyle',
   chests: [
     { name: 'Silver Chest', icon: '🧳', coins: 400, cards: 3 },
     null, null, null
@@ -707,15 +730,15 @@ const app = {
   selStriker: 'destination',
   selPower: 'blaze',
   selPuck: 'classic',
-  selTrail: 'comet',
+  selTrail: 'none',
   selPocket: 'firestarter',
   strikers: [
-    { id: 'aura', name: 'Aura', rarity: 'MYTHIC', cls: 'mythic', force: 9, aim: 9, time: 8, cards: 5, max: 7, bg: '#1e1e24', art: '#e74c3c' },
-    { id: 'trace', name: 'Trace', rarity: 'LEGENDARY', cls: 'legendary', force: 8, aim: 8, time: 7, cards: 4, max: 5, bg: '#1b4f72', art: '#00f2fe' },
-    { id: 'toran', name: 'Toran', rarity: 'LEGENDARY', cls: 'legendary', force: 7, aim: 8, time: 7, cards: 6, max: 7, bg: '#922b21', art: '#f1c40f' },
-    { id: 'aman', name: 'Aman', rarity: 'LEGENDARY', cls: 'legendary', force: 8, aim: 7, time: 8, cards: 3, max: 7, bg: '#1c2833', art: '#f5cba7' },
-    { id: 'digitriker', name: 'Digitriker', rarity: 'LEGENDARY', cls: 'legendary', force: 7, aim: 9, time: 6, cards: 5, max: 7, bg: '#212f3d', art: '#1abc9c' },
-    { id: 'destination', name: 'Destination', rarity: 'LEGENDARY', cls: 'legendary', force: 8, aim: 8, time: 8, cards: 7, max: 7, bg: '#ecf0f1', art: '#e74c3c' }
+    { id: 'aura', name: 'Aura', rarity: 'MYTHIC', cls: 'mythic', force: 9, aim: 9, time: 8, cards: 0, max: 7, bg: '#18181c', art: '#e74c3c', sym: '🌸' },
+    { id: 'trace', name: 'Trace', rarity: 'LEGENDARY', cls: 'legendary', force: 8, aim: 8, time: 7, cards: 0, max: 5, bg: '#154360', art: '#00f2fe', sym: '💠' },
+    { id: 'toran', name: 'Toran', rarity: 'LEGENDARY', cls: 'legendary', force: 7, aim: 8, time: 7, cards: 0, max: 7, bg: '#922b21', art: '#f1c40f', sym: '🏵️' },
+    { id: 'aman', name: 'Aman', rarity: 'LEGENDARY', cls: 'legendary', force: 8, aim: 7, time: 8, cards: 0, max: 7, bg: '#1c2833', art: '#f5cba7', sym: '🌙' },
+    { id: 'digitriker', name: 'Digitriker', rarity: 'LEGENDARY', cls: 'legendary', force: 7, aim: 9, time: 6, cards: 0, max: 7, bg: '#1b2631', art: '#1abc9c', sym: '🔻' },
+    { id: 'abeer', name: 'Abeer', rarity: 'LEGENDARY', cls: 'legendary', force: 8, aim: 8, time: 8, cards: 0, max: 7, bg: '#2e1065', art: '#a855f7', sym: '🌀' }
   ],
   powers: [
     { id: 'blaze', name: 'Blaze', glow: '#f39c12' },
@@ -733,7 +756,8 @@ const app = {
     { id: 'chaos', name: 'Chaos', grad: 'linear-gradient(45deg, #00b894, #0984e3)', col: 'rgba(0,242,254,0.7)' },
     { id: 'himaline', name: 'Himaline', grad: 'linear-gradient(45deg, #636e72, #dfe6e9)', col: 'rgba(223,230,233,0.7)' },
     { id: 'eternal', name: 'Eternal', grad: 'linear-gradient(45deg, #6c5ce7, #fdcb6e)', col: 'rgba(255,204,51,0.75)' },
-    { id: 'glitch', name: 'Glitch', grad: 'linear-gradient(45deg, #e84393, #00cec9)', col: 'rgba(232,67,147,0.7)' }
+    { id: 'glitch', name: 'Glitch', grad: 'linear-gradient(45deg, #e84393, #00cec9)', col: 'rgba(232,67,147,0.7)' },
+    { id: 'aether', name: 'Aetherwing', grad: 'linear-gradient(45deg, #2c3e50, #f39c12)', col: 'rgba(243,156,18,0.75)' }
   ],
   pockets: [
     { id: 'none', name: 'No Pocket Effect', col: '#111' },
@@ -754,7 +778,7 @@ function addGems() { SFX.pocket(); app.gems += 10; updateHeader(); showToast('+1
 function showToast(m) {
   const t = document.getElementById('toast');
   t.textContent = m; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2000);
+  setTimeout(() => t.classList.remove('show'), 2100);
 }
 
 function navTo(id, tab) {
@@ -772,14 +796,27 @@ function navTo(id, tab) {
   if (id === 'matchScreen') fitBoard();
 }
 
+/* SINGLE DAILY SPIN (NO UNLIMITED COINS) */
 function spinWheel() {
+  if (app.spinUsed) {
+    showToast('Daily Spin already used! Come back tomorrow.');
+    return;
+  }
+  app.spinUsed = true;
+  document.getElementById('spinBtn').classList.add('used');
   SFX.pocket();
-  const prizes = [500, 1000, 250, 2000];
+  const prizes = [500, 1000, 750];
   const won = prizes[Math.floor(Math.random() * prizes.length)];
   app.coins += won; updateHeader();
-  showToast(`Lucky Spin: You won 🪙 ${won} Coins!`);
+  document.getElementById('modalTitle').textContent = 'Daily Lucky Spin!';
+  document.getElementById('modalBody').innerHTML = `<div style="text-align:center; padding:10px;">
+    <div style="font-size:44px;">🎡</div>
+    <p style="margin:10px 0; font-weight:800;">You won 🪙 <span style="color:var(--gold);">${won} Coins</span>!</p>
+  </div>`;
+  document.getElementById('modalBg').classList.add('active');
 }
 
+/* WORKING CHEST SLOTS (TAP TO OPEN MODAL WITH COINS + STRIKER CARDS) */
 function renderChests() {
   const row = document.getElementById('chestRow');
   row.innerHTML = '';
@@ -787,19 +824,33 @@ function renderChests() {
     const el = document.createElement('div');
     el.className = 'chest-slot' + (c ? ' filled' : '');
     if (c) {
-      el.innerHTML = `<div style="font-size:26px;">${c.icon}</div><div>${c.name.split(' ')[0]}</div><div style="color:#4cd137;font-size:10px;">OPEN</div>`;
-      el.onclick = () => {
-        SFX.pocket();
-        app.coins += c.coins;
-        app.chests[idx] = null;
-        updateHeader(); renderChests();
-        showToast(`Opened ${c.name}: +${c.coins} Coins!`);
-      };
+      el.innerHTML = `<div style="font-size:28px;">${c.icon}</div><div style="font-size:10px;">${c.name}</div><div style="color:#4cd137;font-size:10px;font-weight:900;">TAP TO OPEN</div>`;
+      el.onclick = () => openChestBox(idx);
     } else {
       el.innerHTML = `<div>Chest<br>Slot</div>`;
     }
     row.appendChild(el);
   });
+}
+
+function openChestBox(idx) {
+  const c = app.chests[idx];
+  if (!c) return;
+  SFX.pocket();
+  app.coins += c.coins;
+  const st = app.strikers[Math.floor(Math.random() * app.strikers.length)];
+  st.cards = Math.min(st.max, st.cards + c.cards);
+  app.chests[idx] = null;
+  updateHeader();
+  renderChests();
+
+  document.getElementById('modalTitle').textContent = `${c.name} Opened!`;
+  document.getElementById('modalBody').innerHTML = `<div style="text-align:center; padding:8px;">
+    <div style="font-size:48px; margin-bottom:8px;">${c.icon}</div>
+    <div style="font-size:15px; font-weight:900; color:var(--gold); margin-bottom:6px;">+ 🪙 ${c.coins} Coins</div>
+    <div style="font-size:13px; font-weight:800; color:#4cd137;">+ ${c.cards}x ${st.name} Striker Cards!</div>
+  </div>`;
+  document.getElementById('modalBg').classList.add('active');
 }
 
 function openFreeRewards() {
@@ -826,13 +877,12 @@ function claimReward(i) {
   updateHeader(); openFreeRewards();
 }
 
-/* PROFILE */
+/* PROFILE (EXACT MATCH TO 1000032250_2.jpg) */
 function openProfile() {
   document.getElementById('profAv').textContent = app.avatar;
   document.getElementById('profAv').style.borderColor = app.frameColor;
-  document.getElementById('profLvl').textContent = app.wins;
   navTo('profileScreen');
-  renderProfTab('info', document.querySelector('#profileScreen .eq-tab'));
+  renderProfTab('avatars', document.querySelectorAll('#profileScreen .eq-tab')[1]);
 }
 function renderProfTab(tab, btn) {
   document.querySelectorAll('#profileScreen .eq-tab').forEach(b => b.classList.remove('active'));
@@ -846,19 +896,20 @@ function renderProfTab(tab, btn) {
       <div>Current Win Streak: <b>${app.streak}</b></div>
     </div>`;
   } else if (tab === 'avatars') {
-    box.innerHTML = `<div class="grid-3">` + ['🤠', '🦁', '🥷', '👸', '🤖', '🐯'].map(a => `
-      <div class="rarity-card legendary ${app.avatar === a ? 'using' : ''}" style="min-height:90px; justify-content:center;" onclick="app.avatar='${a}'; openProfile(); updateHeader();">
+    box.innerHTML = `<div class="grid-3">` + ['👤', '🤠', '🕶️', '🧔', '👩', '👨'].map(a => `
+      <div class="rarity-card legendary ${app.avatar === a ? 'using' : ''}" style="min-height:95px; justify-content:center; background:#4d2411;" onclick="app.avatar='${a}'; openProfile(); updateHeader();">
+        ${app.avatar === a ? '<div style="position:absolute;top:4px;right:4px;background:#4cd137;color:#000;font-size:8px;font-weight:900;padding:1px 4px;border-radius:4px;">USING</div>' : ''}
         <div style="font-size:38px;">${a}</div>
       </div>`).join('') + `</div>`;
   } else {
     box.innerHTML = `<div class="grid-3">` + ['#e67e22', '#e74c3c', '#00f2fe', '#ffcc33'].map(c => `
-      <div class="rarity-card legendary ${app.frameColor === c ? 'using' : ''}" style="min-height:90px; justify-content:center;" onclick="app.frameColor='${c}'; openProfile(); updateHeader();">
+      <div class="rarity-card legendary ${app.frameColor === c ? 'using' : ''}" style="min-height:95px; justify-content:center; background:#4d2411;" onclick="app.frameColor='${c}'; openProfile(); updateHeader();">
         <div style="width:46px; height:46px; border:4px solid ${c}; border-radius:8px;"></div>
       </div>`).join('') + `</div>`;
   }
 }
 
-/* EQUIPMENT (3-COLUMN CARDS + LIVE PREVIEW + STRIKER INFO POPUP) */
+/* EQUIPMENT (EXACT MATCH TO 1000032266_2, 1000032248_3, 1000032247_2) */
 function renderEquip(tab, btn) {
   if (btn) {
     document.querySelectorAll('#equipScreen .eq-tab').forEach(b => b.classList.remove('active'));
@@ -866,21 +917,36 @@ function renderEquip(tab, btn) {
   }
   const box = document.getElementById('equipBody');
   if (tab === 'strikers') {
-    box.innerHTML = `<div class="grid-3">` + app.strikers.map(s => `
+    box.innerHTML = `<div style="font-size:13px; font-weight:800; margin-bottom:6px; color:#f5cba7;">Sort Strikers by Rarity</div>
+      <div class="grid-3">` + app.strikers.map(s => `
       <div class="rarity-card ${s.cls} ${app.selStriker === s.id ? 'using' : ''}" onclick="openStrikerModal('${s.id}')">
         <div>
           <div style="font-weight:900; font-size:13px;">${s.name}</div>
-          <div style="font-size:9px; color:#ffd54f; font-weight:800;">${s.rarity}</div>
+          <div style="font-size:9px; color:${s.rarity === 'MYTHIC' ? '#ffcc33' : '#a4b5d6'}; font-weight:800;">${s.rarity}</div>
         </div>
-        <div style="width:54px; height:54px; border-radius:50%; background:${s.bg}; border:4px solid ${s.art}; box-shadow:0 0 14px ${s.art}; display:flex; align-items:center; justify-content:center; font-size:18px;">✺</div>
+        <div style="width:56px; height:56px; border-radius:50%; background:${s.bg}; border:4px solid ${s.art}; box-shadow:0 0 16px ${s.art}; display:flex; align-items:center; justify-content:center; font-size:22px;">${s.sym}</div>
         <div style="width:100%;">
-          <div style="font-size:9px; font-weight:800;">${app.selStriker === s.id ? 'EQUIPPED' : 'Tap to Equip'}</div>
+          <div style="font-size:9px; font-weight:800;">${app.selStriker === s.id ? 'USING' : 'Find it in chests!'}</div>
           <div class="card-prog">${s.cards}/${s.max}</div>
         </div>
       </div>`).join('') + `</div>`;
   } else if (tab === 'powers') {
-    box.innerHTML = `<div class="grid-3">` + app.powers.map(p => `
-      <div class="rarity-card legendary ${app.selPower === p.id ? 'using' : ''}" style="min-height:115px;" onclick="app.selPower='${p.id}'; renderEquip('powers');">
+    const cur = app.powers.find(x => x.id === app.selPower) || app.powers[0];
+    box.innerHTML = `
+      <div class="live-preview-box">
+        <div style="text-align:center;">
+          <div style="font-weight:900; font-size:13px; margin-bottom:4px;">${cur.name}</div>
+          <div style="width:46px; height:46px; border-radius:50%; background:#fff8dc; border:4px solid ${cur.glow}; box-shadow:0 0 14px ${cur.glow}; display:flex; align-items:center; justify-content:center; color:#c0392b; font-size:20px;">✺</div>
+        </div>
+        <div style="flex:1; font-size:11px;">
+          <div style="color:#f5cba7; margin-bottom:5px;">Collect new equipment and upgrade it to unlock powers!</div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><span>Force</span>${segs(3)}</div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><span>Aim</span>${segs(3)}</div>
+          <div style="display:flex; justify-content:space-between;"><span>Time</span>${segs(3)}</div>
+        </div>
+      </div>
+      <div class="grid-3">` + app.powers.map(p => `
+      <div class="rarity-card legendary ${app.selPower === p.id ? 'using' : ''}" style="min-height:115px; background:#4d2411; border-color:#8c5230;" onclick="app.selPower='${p.id}'; renderEquip('powers');">
         <div style="font-weight:800; font-size:12px;">${p.name}</div>
         <div style="width:46px; height:46px; border-radius:50%; border:4px solid ${p.glow}; box-shadow:0 0 14px ${p.glow};"></div>
         <div style="font-size:10px; color:#4cd137;">${app.selPower === p.id ? 'USING' : 'Select'}</div>
@@ -896,18 +962,20 @@ function renderEquip(tab, btn) {
     const cur = app.trails.find(x => x.id === app.selTrail) || app.trails[0];
     box.innerHTML = `
       <div class="live-preview-box">
-        <div style="font-weight:900; font-size:14px;">${cur.name}</div>
-        <div style="width:130px; height:24px; border-radius:12px; background:${cur.grad}; display:flex; align-items:center; justify-content:flex-end;">
-          <div style="width:34px; height:34px; border-radius:50%; background:#fff; border:3px solid #e74c3c;"></div>
+        <div style="font-weight:900; font-size:15px;">${cur.name}</div>
+        <div style="width:150px; height:32px; border-radius:16px; background:${cur.grad}; display:flex; align-items:center; justify-content:flex-end;">
+          <div style="width:42px; height:42px; border-radius:50%; background:#fff8dc; border:3px solid #d49b27; display:flex; align-items:center; justify-content:center; color:#c0392b; font-size:20px;">✺</div>
         </div>
       </div>
       <div class="grid-3">` + app.trails.map(t => `
-      <div class="rarity-card epic ${app.selTrail === t.id ? 'using' : ''}" style="min-height:125px;" onclick="app.selTrail='${t.id}'; renderEquip('trails');">
+      <div class="rarity-card epic ${app.selTrail === t.id ? 'using' : ''}" style="min-height:130px;" onclick="app.selTrail='${t.id}'; renderEquip('trails');">
         <div>
           <div style="font-weight:900; font-size:12px;">${t.name}</div>
           <div style="font-size:9px; color:#ffd54f;">EPIC</div>
         </div>
-        <div style="width:60px; height:20px; border-radius:10px; background:${t.grad}; transform:rotate(-35deg); border:1px solid rgba(255,255,255,0.3);"></div>
+        <div style="width:68px; height:22px; border-radius:11px; background:${t.grad}; transform:rotate(-35deg); border:1px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:flex-end;">
+          <div style="width:20px; height:20px; border-radius:50%; background:#333; border:2px solid #777;"></div>
+        </div>
         <div style="font-size:10px; color:#4cd137;">${app.selTrail === t.id ? 'USING' : 'Equip'}</div>
       </div>`).join('') + `</div>`;
   } else if (tab === 'pockets') {
@@ -967,16 +1035,15 @@ function upgradeStriker(id) {
 }
 
 /* =========================================================
-   3. BOARD CANVAS, WOOD GRAIN TEXTURE & 2D PHYSICS
+   3. EXACT PHOTO-MATCH BIRCH WOOD BOARD & 2D PHYSICS
    ========================================================= */
 const canvas = document.getElementById('boardCanvas');
 const ctx = canvas.getContext('2d');
 const B = { size: 600, min: 44, max: 556, pocketR: 26, pockets: [{x:66,y:66},{x:534,y:66},{x:66,y:534},{x:534,y:534}] };
 
-// Pre-render birch wood grain offscreen canvas for crisp 60FPS performance
 const woodCanvas = document.createElement('canvas');
 woodCanvas.width = 600; woodCanvas.height = 600;
-(function buildWoodTexture() {
+(function buildWood() {
   const wctx = woodCanvas.getContext('2d');
   const g = wctx.createLinearGradient(0, 0, 600, 600);
   g.addColorStop(0, '#e8be91');
@@ -984,8 +1051,6 @@ woodCanvas.width = 600; woodCanvas.height = 600;
   g.addColorStop(1, '#cfa06e');
   wctx.fillStyle = g;
   wctx.fillRect(0, 0, 600, 600);
-
-  // Fine horizontal birch wood grain lines
   for (let y = 40; y < 560; y += 3) {
     wctx.strokeStyle = y % 6 === 0 ? 'rgba(130, 75, 30, 0.08)' : 'rgba(255, 235, 210, 0.09)';
     wctx.lineWidth = 1.5;
@@ -997,7 +1062,7 @@ woodCanvas.width = 600; woodCanvas.height = 600;
 })();
 
 let game = {
-  active: false, mode: 'discpool', stage: 'Delhi Arena', prize: 1000,
+  active: false, mode: 'freestyle', stage: 'Delhi Arena', prize: 1000,
   turn: 'player', moving: false, pocketedTurn: false,
   queenBy: null, queenCovered: false, scores: { player: 0, bot: 0 },
   discs: [], trail: [], aiming: false, dragCur: { x: 0, y: 0 },
@@ -1039,7 +1104,7 @@ function startVS(stage, fee, prize) {
   document.getElementById('vsName1').textContent = app.name;
   navTo('vsScreen');
 
-  setTimeout(() => startGameplay(), 1300);
+  setTimeout(() => startGameplay(), 1200);
 }
 
 function startGameplay() {
@@ -1047,10 +1112,10 @@ function startGameplay() {
   game.pocketedTurn = false; game.queenBy = null; game.queenCovered = false;
   game.scores = { player: 0, bot: 0 }; game.trail = [];
 
-  document.getElementById('mAv1').textContent = app.avatar;
-  document.getElementById('mName1').textContent = app.name;
   document.getElementById('autoBtn').style.display = game.mode === 'luckyshot' ? 'none' : 'flex';
   document.getElementById('topTrackWrap').style.visibility = game.mode === 'luckyshot' ? 'hidden' : 'visible';
+  document.getElementById('playerKnob').style.left = '50%';
+  document.getElementById('botKnob').style.left = '50%';
 
   setupBoardDiscs();
   navTo('matchScreen');
@@ -1061,7 +1126,6 @@ function startGameplay() {
 function setupBoardDiscs() {
   game.discs = [];
   const r = 15.5;
-  // Striker on bottom baseline
   game.discs.push({ id: 'striker', type: 'striker', x: 300, y: 472, vx: 0, vy: 0, r: 20.5, mass: 2.2, pocketed: false });
 
   if (game.mode === 'luckyshot') {
@@ -1070,10 +1134,10 @@ function setupBoardDiscs() {
     return;
   }
 
-  // Center Queen
+  // Exact Y-Pattern Star Rack from screenshot 1000032267_2.jpg
   game.discs.push({ id: 'c0', type: game.mode === 'discpool' ? 'white' : 'queen', x: 300, y: 300, vx: 0, vy: 0, r, mass: 1.0, pocketed: false });
 
-  // Inner 6 pucks (Y-star orientation matching screenshot)
+  // Inner 6 pucks (alternating white/black forming Y arms)
   for (let i = 0; i < 6; i++) {
     const a = (i * Math.PI) / 3 - Math.PI / 2;
     game.discs.push({
@@ -1084,12 +1148,12 @@ function setupBoardDiscs() {
     });
   }
 
-  // Outer 12 pucks
+  // Outer 12 pucks (Y-corners white, sides black)
   for (let i = 0; i < 12; i++) {
     const a = (i * Math.PI) / 6 - Math.PI / 2;
-    let type = (i % 2 === 0) ? 'white' : 'black';
+    const isYTip = (i === 0 || i === 4 || i === 8);
     game.discs.push({
-      id: 'out' + i, type,
+      id: 'out' + i, type: isYTip ? 'white' : 'black',
       x: 300 + Math.cos(a) * (r * 4.06),
       y: 300 + Math.sin(a) * (r * 4.06),
       vx: 0, vy: 0, r, mass: 1.0, pocketed: false
@@ -1108,7 +1172,12 @@ function sendChat(txt) {
 document.getElementById('strikerSlider').addEventListener('input', (e) => {
   if (game.moving || game.turn !== 'player') return;
   const s = game.discs.find(d => d.type === 'striker');
-  if (s) { s.x = parseFloat(e.target.value); keepClear(s); }
+  if (s) {
+    s.x = parseFloat(e.target.value);
+    keepClear(s);
+    const pct = ((s.x - 150) / 300) * 86 + 7;
+    document.getElementById('playerKnob').style.left = pct + '%';
+  }
 });
 
 function keepClear(s) {
@@ -1186,7 +1255,9 @@ function triggerAutoplay() {
     }
   }
   if (best) {
-    s.x = best.sx; document.getElementById('strikerSlider').value = s.x;
+    s.x = best.sx;
+    document.getElementById('strikerSlider').value = s.x;
+    document.getElementById('playerKnob').style.left = (((s.x - 150) / 300) * 86 + 7) + '%';
     shoot(Math.cos(best.a) * 26, Math.sin(best.a) * 26);
   } else {
     const a = Math.atan2(targets[0].y - s.y, targets[0].x - s.x);
@@ -1205,7 +1276,7 @@ function botTurn() {
     const dx = p.x - t.x, dy = p.y - t.y, len = Math.hypot(dx, dy);
     const gx = t.x - (dx / len) * (s.r + t.r), gy = t.y - (dy / len) * (s.r + t.r);
     s.x = Math.max(150, Math.min(450, gx)); keepClear(s);
-    document.getElementById('botKnob').style.left = (((s.x - 150) / 300) * 84 + 8) + '%';
+    document.getElementById('botKnob').style.left = (((s.x - 150) / 300) * 86 + 7) + '%';
     const a = Math.atan2(gy - s.y, gx - s.x) + (Math.random() - 0.5) * 0.08;
     shoot(Math.cos(a) * 23, Math.sin(a) * 23);
   }, 850);
@@ -1331,6 +1402,7 @@ function endTurn() {
   s.pocketed = false; s.vx = 0; s.vy = 0; s.x = 300;
   s.y = game.turn === 'player' ? 472 : 128;
   document.getElementById('strikerSlider').value = 300;
+  document.getElementById('playerKnob').style.left = '50%';
   keepClear(s); updateMatchHUD();
   if (game.turn === 'bot') botTurn();
 }
@@ -1360,7 +1432,7 @@ function updateMatchHUD() {
   document.getElementById('mAv2').classList.toggle('turn', game.turn === 'bot');
   const center = document.getElementById('centerHud');
   if (game.mode === 'freestyle') {
-    center.innerHTML = `<span class="mini-disc" style="background:#c0392b;"></span> 50 <span class="mini-disc" style="background:#fff;"></span> 10 <span class="mini-disc" style="background:#222;"></span> 20`;
+    center.innerHTML = `<span class="mini-disc" style="background:#c0392b;"></span> 50 <span class="mini-disc" style="background:#f7eedc;"></span> 10 <span class="mini-disc" style="background:#222;"></span> 20`;
     document.getElementById('mScore1').textContent = `${game.scores.player}/160`;
     document.getElementById('mScore2').textContent = `${game.scores.bot}/160`;
   } else {
@@ -1373,36 +1445,36 @@ function updateMatchHUD() {
 }
 
 /* =========================================================
-   4. AUTHENTIC WOOD-GRAIN BOARD & MULTI-BOUNCE AIM RENDERER
+   4. 100% PHOTO-MATCH BIRCH BOARD RENDERER (1000032267_2.jpg)
    ========================================================= */
 function drawCarromBoard() {
   ctx.clearRect(0, 0, 600, 600);
 
-  // Dark Mahogany Frame
-  ctx.fillStyle = '#2b1207';
+  // Outer Dark Wood Frame
+  ctx.fillStyle = '#291107';
   ctx.fillRect(0, 0, 600, 600);
 
-  // Orange Corner Bumpers (Exact match to screenshot)
-  ctx.fillStyle = '#e67e22';
-  ctx.fillRect(0, 0, 68, 68); ctx.fillRect(532, 0, 68, 68);
-  ctx.fillRect(0, 532, 68, 68); ctx.fillRect(532, 532, 68, 68);
+  // Orange Corner Bumpers (Exact match to 1000032267_2.jpg)
+  ctx.fillStyle = '#eb7b15';
+  ctx.fillRect(0, 0, 72, 72); ctx.fillRect(528, 0, 72, 72);
+  ctx.fillRect(0, 528, 72, 72); ctx.fillRect(528, 528, 72, 72);
 
-  // Real Birch Wood Grain Surface
+  // Birch Wood Grain Playing Surface
   ctx.drawImage(woodCanvas, B.min, B.min, B.max - B.min, B.max - B.min, B.min, B.min, B.max - B.min, B.max - B.min);
 
-  // Inner Frame Bevel Shadow
-  ctx.strokeStyle = 'rgba(43, 18, 7, 0.55)';
+  // Inner Frame Shadow
+  ctx.strokeStyle = 'rgba(41, 17, 7, 0.55)';
   ctx.lineWidth = 6;
   ctx.strokeRect(B.min + 3, B.min + 3, B.max - B.min - 6, B.max - B.min - 6);
 
   // Center Circle
-  ctx.strokeStyle = 'rgba(110, 55, 25, 0.65)';
+  ctx.strokeStyle = 'rgba(110, 55, 25, 0.6)';
   ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(300, 300, 74, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(300, 300, 76, 0, Math.PI * 2); ctx.stroke();
 
   // Double-Line Baselines with Orange Circles
   const drawDoubleBaseline = (x1, y1, x2, y2, horizontal) => {
-    ctx.strokeStyle = 'rgba(110, 55, 25, 0.75)';
+    ctx.strokeStyle = 'rgba(110, 55, 25, 0.72)';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     if (horizontal) {
@@ -1433,10 +1505,10 @@ function drawCarromBoard() {
     ctx.fillStyle = 'rgba(231,76,60,0.85)'; ctx.beginPath(); ctx.arc(t.x, t.y, t.r * 0.3, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Corner Pockets + Pocket Effect
+  // Corner Pockets
   const pk = app.pockets.find(p => p.id === app.selPocket) || app.pockets[0];
   B.pockets.forEach(p => {
-    ctx.fillStyle = '#0f0a08';
+    ctx.fillStyle = '#0d0907';
     ctx.beginPath(); ctx.arc(p.x, p.y, B.pocketR, 0, Math.PI * 2); ctx.fill();
     if (pk.id !== 'none') {
       ctx.strokeStyle = pk.col; ctx.lineWidth = 3.5;
@@ -1455,7 +1527,7 @@ function drawCarromBoard() {
     ctx.globalAlpha = 1;
   }
 
-  // Pucks & Striker with Concentric Grooves & Golden Aura
+  // Pucks & Mandala Glowing Striker
   const pTheme = app.pucks.find(p => p.id === app.selPuck) || app.pucks[0];
   const sTheme = app.strikers.find(s => s.id === app.selStriker) || app.strikers[0];
   const pwTheme = app.powers.find(pw => pw.id === app.selPower) || app.powers[0];
@@ -1466,16 +1538,16 @@ function drawCarromBoard() {
     ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 3;
 
     if (d.type === 'striker') {
-      // Golden Glow Ring around Striker (exact match to screenshot)
-      ctx.strokeStyle = pwTheme.glow; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r + 3, 0, Math.PI * 2); ctx.stroke();
+      // Golden Blaze Glow Aura around Striker (exact match to 1000032267_2.jpg)
+      ctx.strokeStyle = pwTheme.glow; ctx.lineWidth = 5.5;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r + 3.5, 0, Math.PI * 2); ctx.stroke();
 
-      ctx.fillStyle = sTheme.bg;
+      ctx.fillStyle = '#fff8dc';
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
       ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = sTheme.art; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#d35400'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r - 5, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(d.x, d.y, 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(d.x, d.y, 7, 0, Math.PI * 2); ctx.stroke();
     } else {
       ctx.fillStyle = d.type === 'queen' ? '#c0392b' : (d.type === 'white' ? pTheme.w : pTheme.b);
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
