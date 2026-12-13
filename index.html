@@ -534,9 +534,9 @@
     margin-left: 8px;
   }
 
-  /* ================= GAMEPLAY SCREEN ================= */
+  /* ================= GAMEPLAY SCREEN (EMERALD GREEN ARENA LIKE SCREENSHOT) ================= */
   #game-screen {
-    background: radial-gradient(circle at center, #0e5a63 0%, #063138 75%, #031c21 100%);
+    background: radial-gradient(circle at center, #0e9f6e 0%, #067a54 65%, #034e36 100%);
     padding: 10px;
     justify-content: space-between;
   }
@@ -572,7 +572,7 @@
     position: relative;
   }
   .hud-avatar.active-turn {
-    box-shadow: 0 0 14px #ffd166, 0 0 24px #2ec4b6;
+    box-shadow: 0 0 14px #ffd166, 0 0 24px #ffffff;
     border-color: #fff;
   }
   .hud-lvl {
@@ -607,8 +607,8 @@
     margin-top: 3px;
   }
   .turn-dot.on {
-    background: #2ec4b6;
-    box-shadow: 0 0 8px #2ec4b6;
+    background: #ffd166;
+    box-shadow: 0 0 8px #ffd166;
     border-color: #fff;
   }
   .hud-score-row {
@@ -626,16 +626,14 @@
     border: 2px solid #fff;
     box-shadow: 0 2px 5px rgba(0,0,0,0.5);
   }
-  .puck-badge.white { background: radial-gradient(circle at 30% 30%, #fff, #d9c3a3); }
-  .puck-badge.black { background: radial-gradient(circle at 30% 30%, #555, #111); }
 
   .pot-box {
-    background: linear-gradient(180deg, #167982, #0b464d);
-    border: 2px solid #ffd166;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1.5px solid #ffd166;
     border-radius: 12px;
     padding: 4px 14px;
     text-align: center;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
     margin-top: 4px;
   }
   .pot-coins {
@@ -647,9 +645,9 @@
   .pot-brand {
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #a8e6cf;
-    background: rgba(0,0,0,0.4);
+    letter-spacing: 1px;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
     border-radius: 6px;
     padding: 1px 6px;
     margin-top: 2px;
@@ -657,12 +655,15 @@
 
   .turn-banner {
     text-align: center;
-    font-size: 16px;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    color: #ffd166;
-    text-shadow: 0 0 12px rgba(255, 209, 102, 0.8);
-    margin: 2px 0;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #fff;
+    background: rgba(0,0,0,0.65);
+    padding: 4px 14px;
+    border-radius: 14px;
+    margin: 2px auto;
+    display: inline-block;
   }
 
   .board-wrap {
@@ -677,7 +678,7 @@
     width: 100%;
     height: 100%;
     border-radius: 22px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.75);
     touch-action: none;
   }
 
@@ -694,20 +695,20 @@
   .custom-slider {
     -webkit-appearance: none;
     width: 100%;
-    height: 22px;
+    height: 24px;
     background: linear-gradient(180deg, #5c3114, #8f5024);
-    border: 2px solid #d49a59;
+    border: 2.5px solid #991b1b;
     border-radius: 14px;
     outline: none;
-    box-shadow: inset 0 3px 6px rgba(0,0,0,0.7);
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.7), 0 0 0 1.5px #ffd166;
   }
   .custom-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #ffe5b4, #c98642);
-    border: 3px solid #fff;
+    background: radial-gradient(circle at 35% 35%, #60a5fa, #1e3a8a);
+    border: 3px solid #ffd166;
     box-shadow: 0 3px 8px rgba(0,0,0,0.7);
     cursor: pointer;
   }
@@ -799,7 +800,6 @@
   }
   .shop-header h2 { font-size: 18px; font-weight: 800; }
 
-  /* FEATURED SHOWCASE BANNER (LIKE SCREENSHOT 1) */
   .showcase-box {
     background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(35,15,4,0.8));
     border: 1.5px solid #d99b26;
@@ -928,7 +928,6 @@
     font-size: 20px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.5);
   }
-  /* 7-Puck Cluster Preview (Like Screenshots 5 & 6) */
   .puck-cluster-prev {
     width: 48px;
     height: 48px;
@@ -944,8 +943,8 @@
     height: 13px;
     border-radius: 50%;
     border: 1px solid rgba(255,255,255,0.75);
+    overflow: hidden;
   }
-  /* Trail Preview Bar */
   .trail-prev {
     width: 64px;
     height: 36px;
@@ -1230,12 +1229,12 @@
         </div>
         <div class="hud-score-row">
           <span id="p1-score">0</span>
-          <div class="puck-badge white" id="p1-puck-hud"></div>
+          <div class="puck-badge" id="p1-puck-hud"></div>
         </div>
       </div>
 
       <div class="pot-box">
-        <div class="pot-coins">🪙 20,000</div>
+        <div class="pot-coins">🪙 200K</div>
         <div class="pot-brand">VK CARROM</div>
       </div>
 
@@ -1251,13 +1250,15 @@
           </div>
         </div>
         <div class="hud-score-row">
-          <div class="puck-badge black" id="p2-puck-hud"></div>
+          <div class="puck-badge" id="p2-puck-hud"></div>
           <span id="p2-score">0</span>
         </div>
       </div>
     </div>
 
-    <div class="turn-banner" id="turn-banner">YOUR TURN</div>
+    <div style="text-align:center;">
+      <div class="turn-banner" id="turn-banner">Pot all your pucks to win the match</div>
+    </div>
 
     <div class="board-wrap">
       <canvas id="carromCanvas" width="400" height="400"></canvas>
@@ -1270,7 +1271,7 @@
 
     <div class="game-footer">
       <div class="circle-gold-btn" onclick="playClick(); sendQuickChat()">💬</div>
-      <div style="font-size:11px; color:#a8e6cf; font-weight:700;" id="mode-tag">DISC POOL</div>
+      <div style="font-size:11px; color:#fff; font-weight:700; text-shadow:0 1px 3px #000;" id="mode-tag">DISC POOL</div>
       <div class="circle-gold-btn" onclick="playClick(); openModal('pause-modal')">☰</div>
     </div>
   </div>
@@ -1319,10 +1320,8 @@
       </div>
     </div>
 
-    <!-- EQUIPPED PREVIEW SHOWCASE -->
     <div class="showcase-box" id="showcase-box"></div>
 
-    <!-- 4 TABS: STRIKERS | PUCKS | TRAILS | CHESTS -->
     <div class="tabs-row">
       <button class="tab-btn active" id="tab-strikers" onclick="playClick(); switchShopTab('strikers')">Strikers</button>
       <button class="tab-btn" id="tab-pucks" onclick="playClick(); switchShopTab('pucks')">Pucks</button>
@@ -1379,7 +1378,7 @@
         <input type="checkbox" id="opt-sound" checked onchange="saveState()">
       </div>
       <div class="setting-row">
-        <span>Striker Trail Effects</span>
+        <span>Long Striker Trail</span>
         <input type="checkbox" id="opt-trails" checked onchange="saveState()">
       </div>
       <button class="wood-btn" style="width:100%; justify-content:center; margin-top:14px;" onclick="playClick(); closeModals()">
@@ -1547,7 +1546,7 @@
     });
   }
 
-  /* ================= COMPLETE COLLECTION DATA (STRIKERS, PUCKS, TRAILS) ================= */
+  /* ================= COMPLETE COLLECTION DATA ================= */
   const defaultState = {
     username: 'Vicky',
     avatar: '🦁',
@@ -1555,58 +1554,54 @@
     coins: 2000,
     gems: 150,
     luckyShots: 3,
-    equippedStriker: 'aura',
-    equippedPuck: 'lunar',
-    equippedTrail: 'elite',
+    equippedStriker: 'bluefury',
+    equippedPuck: 'royalstriped',
+    equippedTrail: 'skyazora',
     chestSlots: [
       { type: 'supreme', status: 'ready', unlockEnd: 0, gemCost: 35 },
       null,
       null
     ],
-    /* ALL MYTHIC, LEGENDARY & STANDARD STRIKERS FROM SCREENSHOTS */
     strikers: [
+      { id: 'bluefury', name: 'Blue Fury', rarity: 'LEGENDARY', color: '#1e3a8a', rim: '#38bdf8', icon: '⚡', force: 9, aim: 9, time: 8, level: 1, owned: true, cards: 3, reqCards: 10, upgCost: 900 },
       { id: 'aura', name: 'Aura', rarity: 'MYTHIC', color: '#4a154b', rim: '#ffd166', icon: '🌸', force: 10, aim: 9, time: 9, level: 1, owned: true, cards: 4, reqCards: 10, upgCost: 1200 },
       { id: 'pulse', name: 'Pulse', rarity: 'MYTHIC', color: '#3b0764', rim: '#e879f9', icon: '💓', force: 10, aim: 10, time: 9, level: 1, owned: true, cards: 2, reqCards: 10, upgCost: 1400 },
       { id: 'astro', name: 'Astro', rarity: 'MYTHIC', color: '#b45309', rim: '#fde047', icon: '🌞', force: 10, aim: 9, time: 10, level: 1, owned: false, cards: 6, reqCards: 12, upgCost: 1500 },
       { id: 'precious', name: 'Precious', rarity: 'LEGENDARY', color: '#d97706', rim: '#10b981', icon: '♦️', force: 9, aim: 8, time: 9, level: 1, owned: true, cards: 3, reqCards: 10, upgCost: 900 },
       { id: 'destination', name: 'Destination', rarity: 'LEGENDARY', color: '#0284c7', rim: '#f43f5e', icon: '📍', force: 9, aim: 9, time: 8, level: 1, owned: false, cards: 5, reqCards: 10, upgCost: 850 },
       { id: 'crimson', name: 'Crimson', rarity: 'LEGENDARY', color: '#991b1b', rim: '#fca5a5', icon: '🧭', force: 9, aim: 8, time: 9, level: 1, owned: false, cards: 4, reqCards: 10, upgCost: 850 },
-      { id: 'bluefury', name: 'Blue Fury', rarity: 'LEGENDARY', color: '#1e3a8a', rim: '#38bdf8', icon: '🐂', force: 9, aim: 9, time: 8, level: 1, owned: false, cards: 3, reqCards: 10, upgCost: 900 },
       { id: 'trigger', name: 'Trigger', rarity: 'LEGENDARY', color: '#581c87', rim: '#f472b6', icon: '🎯', force: 9, aim: 9, time: 9, level: 1, owned: false, cards: 2, reqCards: 10, upgCost: 900 },
-      { id: 'thor', name: 'Thor', rarity: 'LEGENDARY', color: '#701a75', rim: '#facc15', icon: '⚡', force: 10, aim: 8, time: 8, level: 1, owned: false, cards: 4, reqCards: 10, upgCost: 950 },
+      { id: 'thor', name: 'Thor', rarity: 'LEGENDARY', color: '#701a75', rim: '#facc15', icon: '🔨', force: 10, aim: 8, time: 8, level: 1, owned: false, cards: 4, reqCards: 10, upgCost: 950 },
       { id: 'draconic', name: 'Draconic', rarity: 'LEGENDARY', color: '#7f1d1d', rim: '#fb923c', icon: '🐉', force: 9, aim: 9, time: 8, level: 1, owned: false, cards: 2, reqCards: 10, upgCost: 950 },
       { id: 'kraken', name: 'Kraken', rarity: 'LEGENDARY', color: '#311042', rim: '#a855f7', icon: '🐙', force: 9, aim: 8, time: 9, level: 1, owned: false, cards: 1, reqCards: 10, upgCost: 950 },
       { id: 'blaze', name: 'Blaze', rarity: 'STANDARD', color: '#e63946', rim: '#fff', icon: '✳️', force: 5, aim: 5, time: 6, level: 1, owned: true, cards: 0, reqCards: 5, upgCost: 300 }
     ],
-    /* ALL LEGENDARY, EPIC & RARE PUCKS FROM SCREENSHOTS */
+    /* LINED & PATTERNED PUCKS FROM SCREENSHOT */
     pucksList: [
-      { id: 'lunar', name: 'Lunar', rarity: 'LEGENDARY', p1: '#334155', p2: '#0f172a', ring: '#94a3b8', owned: true, cards: 0, reqCards: 8 },
-      { id: 'ruby', name: 'Ruby', rarity: 'LEGENDARY', p1: '#7e22ce', p2: '#3b0764', ring: '#e879f9', owned: true, cards: 3, reqCards: 10 },
-      { id: 'solar', name: 'Solar', rarity: 'LEGENDARY', p1: '#b45309', p2: '#451a03', ring: '#fbbf24', owned: false, cards: 6, reqCards: 10 },
-      { id: 'eclipse', name: 'Eclipse', rarity: 'LEGENDARY', p1: '#0f766e', p2: '#042f2e', ring: '#2dd4bf', owned: false, cards: 4, reqCards: 10 },
-      { id: 'phoenix', name: 'Phoenix', rarity: 'LEGENDARY', p1: '#dc2626', p2: '#7f1d1d', ring: '#fde047', owned: false, cards: 5, reqCards: 10 },
-      { id: 'dragon', name: 'Dragon', rarity: 'EPIC', p1: '#be123c', p2: '#4c0519', ring: '#fda4af', owned: false, cards: 3, reqCards: 8 },
-      { id: 'triangle', name: 'Triangle', rarity: 'EPIC', p1: '#f8fafc', p2: '#cbd5e1', ring: '#0f172a', owned: false, cards: 2, reqCards: 8 },
-      { id: 'sherbet', name: 'Sherbet', rarity: 'RARE', p1: '#65a30d', p2: '#365314', ring: '#bef264', owned: true, cards: 0, reqCards: 6 },
-      { id: 'galaxy', name: 'Galaxy', rarity: 'RARE', p1: '#1d4ed8', p2: '#1e1b4b', ring: '#38bdf8', owned: false, cards: 4, reqCards: 6 },
-      { id: 'frost', name: 'Frost', rarity: 'RARE', p1: '#06b6d4', p2: '#164e63', ring: '#cffafe', owned: false, cards: 2, reqCards: 6 },
-      { id: 'classic', name: 'Classic Wood', rarity: 'STANDARD', p1: '#ffffff', p2: '#262626', ring: '#d4a373', owned: true, cards: 0, reqCards: 5 }
+      { id: 'royalstriped', name: 'Royal Lines', rarity: 'LEGENDARY', style: 'striped', p1: '#0284c7', p2: '#dc2626', stripe: '#facc15', ring: '#e0f2fe', owned: true, cards: 0, reqCards: 8 },
+      { id: 'lunar', name: 'Lunar', rarity: 'LEGENDARY', style: 'solid', p1: '#334155', p2: '#0f172a', stripe: '#94a3b8', ring: '#94a3b8', owned: true, cards: 0, reqCards: 8 },
+      { id: 'ruby', name: 'Ruby', rarity: 'LEGENDARY', style: 'solid', p1: '#7e22ce', p2: '#3b0764', stripe: '#e879f9', ring: '#e879f9', owned: true, cards: 3, reqCards: 10 },
+      { id: 'solar', name: 'Solar', rarity: 'LEGENDARY', style: 'striped', p1: '#b45309', p2: '#451a03', stripe: '#fbbf24', ring: '#fbbf24', owned: false, cards: 6, reqCards: 10 },
+      { id: 'eclipse', name: 'Eclipse', rarity: 'LEGENDARY', style: 'solid', p1: '#0f766e', p2: '#042f2e', stripe: '#2dd4bf', ring: '#2dd4bf', owned: false, cards: 4, reqCards: 10 },
+      { id: 'phoenix', name: 'Phoenix', rarity: 'LEGENDARY', style: 'striped', p1: '#dc2626', p2: '#7f1d1d', stripe: '#fde047', ring: '#fde047', owned: false, cards: 5, reqCards: 10 },
+      { id: 'sherbet', name: 'Sherbet', rarity: 'RARE', style: 'solid', p1: '#65a30d', p2: '#365314', stripe: '#bef264', ring: '#bef264', owned: true, cards: 0, reqCards: 6 },
+      { id: 'classic', name: 'Classic Wood', rarity: 'STANDARD', style: 'solid', p1: '#ffffff', p2: '#262626', stripe: '#d4a373', ring: '#d4a373', owned: true, cards: 0, reqCards: 5 }
     ],
-    /* ALL ANIMATED STRIKER TRAILS FROM SCREENSHOTS */
+    /* LONG CONTINUOUS STRIKER TRAILS */
     trailsList: [
-      { id: 'burst', name: 'Burst', rarity: 'STANDARD', colors: ['#ff9e00', '#ff5400'], shape: 'streak', owned: true, cards: 0, reqCards: 5 },
-      { id: 'elite', name: 'Elite', rarity: 'EPIC', colors: ['#ff0054', '#ffbd00', '#ffffff'], shape: 'sparkle', owned: true, cards: 2, reqCards: 8 },
-      { id: 'mystic', name: 'Mystic', rarity: 'EPIC', colors: ['#7209b7', '#4361ee', '#4cc9f0'], shape: 'nebula', owned: false, cards: 5, reqCards: 8 },
-      { id: 'skyazora', name: 'Skyazora', rarity: 'EPIC', colors: ['#00b4d8', '#0077b6', '#caf0f8'], shape: 'star', owned: false, cards: 4, reqCards: 8 },
-      { id: 'scorch', name: 'Scorch', rarity: 'LEGENDARY', colors: ['#ff4800', '#ffb703', '#ff0000'], shape: 'fire', owned: false, cards: 6, reqCards: 10 },
-      { id: 'sakura', name: 'Sakura', rarity: 'LEGENDARY', colors: ['#ff758f', '#ffb3c1', '#ffffff'], shape: 'petal', owned: false, cards: 4, reqCards: 10 },
-      { id: 'rainbow', name: 'Rainbow', rarity: 'MYTHIC', colors: ['#ff0000', '#ffbe0b', '#3a86ff', '#8338ec'], shape: 'rainbow', owned: false, cards: 3, reqCards: 12 }
+      { id: 'skyazora', name: 'Skyazora', rarity: 'EPIC', colors: ['#38bdf8', '#0284c7', '#ffffff'], owned: true, cards: 0, reqCards: 8 },
+      { id: 'elite', name: 'Elite', rarity: 'EPIC', colors: ['#ff0054', '#ffbd00', '#ffffff'], owned: true, cards: 2, reqCards: 8 },
+      { id: 'mystic', name: 'Mystic', rarity: 'EPIC', colors: ['#7209b7', '#4361ee', '#4cc9f0'], owned: false, cards: 5, reqCards: 8 },
+      { id: 'scorch', name: 'Scorch', rarity: 'LEGENDARY', colors: ['#ff4800', '#ffb703', '#ff0000'], owned: false, cards: 6, reqCards: 10 },
+      { id: 'sakura', name: 'Sakura', rarity: 'LEGENDARY', colors: ['#ff758f', '#ffb3c1', '#ffffff'], owned: false, cards: 4, reqCards: 10 },
+      { id: 'rainbow', name: 'Rainbow', rarity: 'MYTHIC', colors: ['#ff0000', '#ffbe0b', '#3a86ff', '#8338ec'], owned: false, cards: 3, reqCards: 12 },
+      { id: 'burst', name: 'Burst', rarity: 'STANDARD', colors: ['#ff9e00', '#ff5400', '#fff3b0'], owned: true, cards: 0, reqCards: 5 }
     ]
   };
 
-  let state = JSON.parse(localStorage.getItem('vk_carrom_v4')) || defaultState;
+  let state = JSON.parse(localStorage.getItem('vk_carrom_v5')) || defaultState;
   function saveState() {
-    localStorage.setItem('vk_carrom_v4', JSON.stringify(state));
+    localStorage.setItem('vk_carrom_v5', JSON.stringify(state));
   }
 
   /* ================= SPLASH LOADER ================= */
@@ -1655,8 +1650,10 @@
     document.getElementById('p1-av-ico').innerText = state.avatar;
 
     const eqPuck = state.pucksList.find(p => p.id === state.equippedPuck) || state.pucksList[0];
-    document.getElementById('p1-puck-hud').style.background = eqPuck.p1;
-    document.getElementById('p2-puck-hud').style.background = eqPuck.p2;
+    document.getElementById('p1-puck-hud').style.background = `radial-gradient(circle, #38bdf8, ${eqPuck.p1})`;
+    document.getElementById('p2-puck-hud').style.background = eqPuck.style === 'striped'
+      ? `linear-gradient(90deg, ${eqPuck.p2} 33%, ${eqPuck.stripe} 33%, ${eqPuck.stripe} 67%, ${eqPuck.p2} 67%)`
+      : eqPuck.p2;
 
     renderChestSlots();
     saveState();
@@ -1902,7 +1899,7 @@
     showToast('Daily Reward: +500 Coins! 🎁');
   }
 
-  /* ================= EQUIPMENT / SHOP (STRIKERS, PUCKS, TRAILS, CHESTS) ================= */
+  /* ================= EQUIPMENT / SHOP ================= */
   let currentShopTab = 'strikers';
   function openShop(tab = 'strikers') {
     currentShopTab = tab;
@@ -1940,7 +1937,6 @@
     const grid = document.getElementById('striker-grid');
     grid.innerHTML = '';
     const filterVal = document.getElementById('rarity-filter').value;
-
     const getRarityClass = r => r === 'MYTHIC' ? 'mythic' : (r === 'LEGENDARY' ? 'legendary' : (r === 'EPIC' ? 'epic' : ''));
 
     if (currentShopTab === 'strikers') {
@@ -1974,12 +1970,16 @@
           const isEq = state.equippedPuck === p.id;
           const card = document.createElement('div');
           card.className = `s-card ${getRarityClass(p.rarity)} ${isEq ? 'equipped' : ''}`;
-          // 7-puck cluster visual matching screenshots
           let clusterHTML = '<div class="puck-cluster-prev">';
           for (let i = 0; i < 9; i++) {
             if (i === 0 || i === 2) clusterHTML += '<div></div>';
             else {
-              const bg = (i % 2 === 0) ? p.p1 : p.p2;
+              const isP1 = (i % 2 === 0);
+              const bg = isP1
+                ? `radial-gradient(circle, #38bdf8, ${p.p1})`
+                : (p.style === 'striped'
+                    ? `linear-gradient(90deg, ${p.p2} 33%, ${p.stripe} 33%, ${p.stripe} 67%, ${p.p2} 67%)`
+                    : p.p2);
               clusterHTML += `<div class="mini-disc" style="background:${bg}; border-color:${p.ring};"></div>`;
             }
           }
@@ -2058,7 +2058,7 @@
     } else showToast('Not enough coins!');
   }
 
-  /* ================= 1. MAIN CARROM DISC POOL ENGINE WITH ANIMATED TRAILS ================= */
+  /* ================= 1. CARROM ENGINE (ROYAL BOARD, LINED PUCKS & LONG RIBBON TRAIL) ================= */
   const canvas = document.getElementById('carromCanvas');
   const ctx = canvas.getContext('2d');
   const slider = document.getElementById('striker-slider');
@@ -2066,8 +2066,8 @@
   const W = 400, H = 400;
   const PAD = 32;
   const POCKET_R = 17.5;
-  const PUCK_R = 10.5;
-  const STRIKER_R = 14.5;
+  const PUCK_R = 10.8;
+  const STRIKER_R = 15;
   const FRICTION = 0.985;
 
   const pockets = [
@@ -2079,7 +2079,7 @@
 
   let pucks = [];
   let striker = { x: 200, y: 332, vx: 0, vy: 0, r: STRIKER_R };
-  let trailParticles = [];
+  let longTrailPoints = []; // Stores continuous long tail coordinates
   let turn = 1;
   let p1Score = 0, p2Score = 0;
   let isMoving = false;
@@ -2099,7 +2099,7 @@
   function resetBoard() {
     p1Score = 0; p2Score = 0;
     turn = 1;
-    trailParticles = [];
+    longTrailPoints = [];
     updateScoreHUD();
     pucks = [];
     const cx = 200, cy = 200;
@@ -2141,7 +2141,7 @@
     slider.disabled = (turn === 2 && state.opponentType === 'CPU');
 
     document.getElementById('turn-banner').innerText =
-      turn === 1 ? 'YOUR TURN' : (state.opponentType === '2P' ? 'PLAYER 2 TURN' : "JERRY'S TURN");
+      turn === 1 ? 'Pot all your pucks to win the match' : (state.opponentType === '2P' ? 'Player 2 Turn' : "Jerry's Turn");
 
     document.getElementById('p1-hud-av').classList.toggle('active-turn', turn === 1);
     document.getElementById('p2-hud-av').classList.toggle('active-turn', turn === 2);
@@ -2213,6 +2213,7 @@
         const ang = Math.atan2(dy, dx);
         striker.vx = Math.cos(ang) * power;
         striker.vy = Math.sin(ang) * power;
+        longTrailPoints = [{ x: striker.x, y: striker.y, life: 1.0 }];
         isMoving = true;
         playClack(0.6);
       }
@@ -2244,12 +2245,13 @@
     const spd = 15 + Math.random() * 4;
     striker.vx = Math.cos(ang) * spd;
     striker.vy = Math.sin(ang) * spd;
+    longTrailPoints = [{ x: striker.x, y: striker.y, life: 1.0 }];
     isMoving = true;
     playClack(0.5);
   }
 
   function sendQuickChat() {
-    const msgs = ['Nice Shot! 🔥', 'Good Luck! 👍', 'Mythic Striker! 😎', 'Close One! 😅'];
+    const msgs = ['Nice Shot! 🔥', 'Good Luck! 👍', 'Long Trail Power! ☄️', 'Close One! 😅'];
     showToast(`${state.username}: ${msgs[Math.floor(Math.random() * msgs.length)]}`);
   }
 
@@ -2258,40 +2260,20 @@
     document.getElementById('p2-score').innerText = p2Score;
   }
 
-  function spawnTrailParticles() {
-    const trailsOn = document.getElementById('opt-trails') ? document.getElementById('opt-trails').checked : true;
-    if (!trailsOn) return;
-    const spd = Math.hypot(striker.vx, striker.vy);
-    if (spd < 1.2) return;
-
-    const eqT = state.trailsList.find(t => t.id === state.equippedTrail) || state.trailsList[0];
-    for (let k = 0; k < 2; k++) {
-      const col = eqT.colors[Math.floor(Math.random() * eqT.colors.length)];
-      trailParticles.push({
-        x: striker.x + (Math.random() - 0.5) * 12,
-        y: striker.y + (Math.random() - 0.5) * 12,
-        vx: -striker.vx * 0.12 + (Math.random() - 0.5) * 1.4,
-        vy: -striker.vy * 0.12 + (Math.random() - 0.5) * 1.4,
-        r: (eqT.shape === 'rainbow' || eqT.shape === 'fire') ? 8 : 5.5,
-        alpha: 0.95,
-        color: col,
-        shape: eqT.shape
-      });
-    }
-  }
-
   function stepPhysics() {
-    // Update trail particles even after striker slows
-    trailParticles.forEach(pt => {
-      pt.x += pt.vx;
-      pt.y += pt.vy;
-      pt.alpha -= 0.045;
-      pt.r *= 0.96;
-    });
-    trailParticles = trailParticles.filter(pt => pt.alpha > 0.04);
+    // Slowly fade long trail points so tail stays long & visible
+    for (let i = 0; i < longTrailPoints.length; i++) {
+      longTrailPoints[i].life -= 0.016; // Slow decay = Extra Long Tail!
+    }
+    longTrailPoints = longTrailPoints.filter(pt => pt.life > 0);
 
     if (!isMoving) return;
-    spawnTrailParticles();
+
+    const spd = Math.hypot(striker.vx, striker.vy);
+    if (spd > 0.4) {
+      longTrailPoints.push({ x: striker.x, y: striker.y, life: 1.0 });
+      if (longTrailPoints.length > 55) longTrailPoints.shift(); // Keeps up to 55 segments for super long tail
+    }
 
     const bodies = [striker, ...pucks];
     let anyMoving = false;
@@ -2369,6 +2351,7 @@
         striker.vx = 0; striker.vy = 0;
         striker.x = 200;
         striker.y = turn === 1 ? 332 : 68;
+        longTrailPoints = [];
         pocketedThisTurn = false;
         showToast('⚠️ Striker Foul!');
         break;
@@ -2407,132 +2390,221 @@
     }
   }
 
+  /* ================= DRAW BOARD (MATCHING SCREENSHOT DESIGN) ================= */
   function drawBoard() {
     ctx.clearRect(0, 0, W, H);
 
-    // Outer Wooden Frame
-    const frameGrad = ctx.createLinearGradient(0, 0, W, H);
-    frameGrad.addColorStop(0, '#7c3f18');
-    frameGrad.addColorStop(0.5, '#59290c');
-    frameGrad.addColorStop(1, '#3b1905');
-    ctx.fillStyle = frameGrad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Gold Corner Brackets
-    ctx.fillStyle = '#e0a938';
-    ctx.fillRect(0, 0, 52, 52);
-    ctx.fillRect(W - 52, 0, 52, 52);
-    ctx.fillRect(0, H - 52, 52, 52);
-    ctx.fillRect(W - 52, H - 52, 52, 52);
-
-    // Inner Teak Wood Surface
-    const woodGrad = ctx.createRadialGradient(200, 200, 20, 200, 200, 250);
-    woodGrad.addColorStop(0, '#f3cfa0');
-    woodGrad.addColorStop(1, '#d49d62');
-    ctx.fillStyle = woodGrad;
+    // 1. Red-Gold Striped Outer Border Frame (Like Screenshot)
+    ctx.fillStyle = '#8b1e1e';
     ctx.beginPath();
-    ctx.roundRect(PAD, PAD, W - PAD * 2, H - PAD * 2, 12);
+    ctx.roundRect(0, 0, W, H, 22);
     ctx.fill();
 
-    // Subtle Wood Grain
-    ctx.strokeStyle = 'rgba(139, 78, 28, 0.08)';
-    ctx.lineWidth = 1;
-    for (let y = PAD + 8; y < H - PAD; y += 9) {
-      ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(W - PAD, y); ctx.stroke();
-    }
-
-    // Center Mandala
-    ctx.strokeStyle = '#7a3e16';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(200, 200, 52, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(200, 200, 44, 0, Math.PI * 2); ctx.stroke();
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6;
+    // Gold Diagonal Stripes along the 4 edges
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(0, 0, W, H, 22);
+    ctx.clip();
+    ctx.fillStyle = '#facc15';
+    for (let i = -W; i < W * 2; i += 48) {
       ctx.beginPath();
-      ctx.arc(200 + Math.cos(a) * 44, 200 + Math.sin(a) * 44, 8, 0, Math.PI * 2);
+      ctx.moveTo(i, 0); ctx.lineTo(i + 16, 0);
+      ctx.lineTo(i - 16, 36); ctx.lineTo(i - 32, 36);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(i, H); ctx.lineTo(i + 16, H);
+      ctx.lineTo(i + 48, H - 36); ctx.lineTo(i + 32, H - 36);
+      ctx.fill();
+    }
+    for (let j = -H; j < H * 2; j += 48) {
+      ctx.beginPath();
+      ctx.moveTo(0, j); ctx.lineTo(0, j + 16);
+      ctx.lineTo(36, j - 16); ctx.lineTo(36, j - 32);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(W, j); ctx.lineTo(W, j + 16);
+      ctx.lineTo(W - 36, j + 48); ctx.lineTo(W - 36, j + 32);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Gold Frame Outline
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(2, 2, W - 4, H - 4, 20);
+    ctx.stroke();
+
+    // 2. Dark Walnut Wood Surface (Like Screenshot)
+    const woodGrad = ctx.createRadialGradient(200, 200, 15, 200, 200, 260);
+    woodGrad.addColorStop(0, '#c89666');
+    woodGrad.addColorStop(0.55, '#a87444');
+    woodGrad.addColorStop(1, '#7c4d25');
+    ctx.fillStyle = woodGrad;
+    ctx.beginPath();
+    ctx.roundRect(PAD, PAD, W - PAD * 2, H - PAD * 2, 14);
+    ctx.fill();
+
+    // Walnut Wood Grain Lines
+    ctx.strokeStyle = 'rgba(60, 30, 10, 0.14)';
+    ctx.lineWidth = 1.2;
+    for (let y = PAD + 6; y < H - PAD; y += 7) {
+      ctx.beginPath();
+      ctx.moveTo(PAD, y);
+      ctx.bezierCurveTo(130, y + 3, 270, y - 3, W - PAD, y);
       ctx.stroke();
     }
 
-    ctx.fillStyle = 'rgba(122, 62, 22, 0.22)';
-    ctx.font = '800 13px Poppins';
-    ctx.textAlign = 'center';
-    ctx.fillText('VK CARROM', 200, 205);
+    // 3. Center Lotus Petal Mandala (Like Screenshot)
+    ctx.save();
+    ctx.fillStyle = 'rgba(92, 48, 18, 0.35)';
+    ctx.beginPath(); ctx.arc(200, 200, 56, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#5c3012';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
 
-    // Baselines
-    const drawBaseline = (x1, y1, x2, y2) => {
-      ctx.strokeStyle = '#6e3410';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4;
+      ctx.save();
+      ctx.translate(200, 200);
+      ctx.rotate(ang);
+      ctx.beginPath();
+      ctx.ellipse(0, -34, 11, 22, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(212, 163, 115, 0.25)';
+      ctx.fill();
+      ctx.strokeStyle = '#5c3012';
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // 4. Double Baselines with Brown Circles (Like Screenshot)
+    const drawDoubleBaseline = (x1, y1, x2, y2, horizontal) => {
+      ctx.strokeStyle = '#4a250a';
+      ctx.lineWidth = 1.6;
+      const off = 8.5;
+      ctx.beginPath();
+      if (horizontal) {
+        ctx.moveTo(x1, y1 - off); ctx.lineTo(x2, y2 - off);
+        ctx.moveTo(x1, y1 + off); ctx.lineTo(x2, y2 + off);
+      } else {
+        ctx.moveTo(x1 - off, y1); ctx.lineTo(x2 - off, y2);
+        ctx.moveTo(x1 + off, y1); ctx.lineTo(x2 + off, y2);
+      }
+      ctx.stroke();
+
       [ [x1, y1], [x2, y2] ].forEach(([cx, cy]) => {
-        ctx.fillStyle = '#2d6a4f';
-        ctx.beginPath(); ctx.arc(cx, cy, 8.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#ffd166';
-        ctx.lineWidth = 1;
+        ctx.fillStyle = '#9c6638';
+        ctx.beginPath(); ctx.arc(cx, cy, 9.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#4a250a';
+        ctx.lineWidth = 1.6;
         ctx.stroke();
       });
     };
-    drawBaseline(76, 68, 324, 68);
-    drawBaseline(76, 332, 324, 332);
-    drawBaseline(68, 76, 68, 324);
-    drawBaseline(332, 76, 332, 324);
+    drawDoubleBaseline(80, 72, 320, 72, true);
+    drawDoubleBaseline(80, 328, 320, 328, true);
+    drawDoubleBaseline(72, 80, 72, 320, false);
+    drawDoubleBaseline(328, 80, 328, 320, false);
 
-    // Diagonal Arrows
-    ctx.strokeStyle = '#6e3410';
-    ctx.lineWidth = 1.2;
-    [ [74, 74, 135, 135], [326, 74, 265, 135], [74, 326, 135, 265], [326, 326, 265, 265] ].forEach(([x1,y1,x2,y2]) => {
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    });
-
-    // 4 Corner Pockets
+    // 5. 4 Corner Pockets
     pockets.forEach(pk => {
       ctx.fillStyle = '#140902';
       ctx.beginPath(); ctx.arc(pk.x, pk.y, POCKET_R, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#c98642';
+      ctx.strokeStyle = '#4a250a';
       ctx.lineWidth = 2;
       ctx.stroke();
     });
 
-    // Draw Designer Pucks (Using Equipped Puck Skin!)
+    // 6. Draw Lined & Patterned Pucks (Exact Match to Screenshot!)
     const eqPuck = state.pucksList.find(p => p.id === state.equippedPuck) || state.pucksList[0];
     pucks.forEach(p => {
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowColor = 'rgba(0,0,0,0.55)';
       ctx.shadowBlur = 4;
       ctx.shadowOffsetY = 2;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.clip();
 
       if (p.type === 'queen') {
         const g = ctx.createRadialGradient(p.x - 3, p.y - 3, 2, p.x, p.y, p.r);
         g.addColorStop(0, '#ff5964'); g.addColorStop(1, '#9e0b16');
         ctx.fillStyle = g;
+        ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      } else if (p.type === 'white') {
+        // Player 1 Cosmic Blue Patterned Puck
+        const g = ctx.createRadialGradient(p.x - 2, p.y - 2, 1, p.x, p.y, p.r);
+        g.addColorStop(0, '#38bdf8');
+        g.addColorStop(0.6, eqPuck.p1);
+        g.addColorStop(1, '#0c4a6e');
+        ctx.fillStyle = g;
+        ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+
+        // Cosmic swirl highlight
+        ctx.strokeStyle = '#bae6fd';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.55, 0.3, 2.5);
+        ctx.stroke();
       } else {
-        ctx.fillStyle = (p.type === 'white') ? eqPuck.p1 : eqPuck.p2;
+        // Player 2 Vertical Striped Puck (Red - Yellow - Red Lines)
+        if (eqPuck.style === 'striped') {
+          const d = p.r * 2;
+          const left = p.x - p.r;
+          const top = p.y - p.r;
+          ctx.fillStyle = eqPuck.p2; // Red left
+          ctx.fillRect(left, top, d * 0.33, d);
+          ctx.fillStyle = eqPuck.stripe; // Yellow center line
+          ctx.fillRect(left + d * 0.33, top, d * 0.34, d);
+          ctx.fillStyle = eqPuck.p2; // Red right
+          ctx.fillRect(left + d * 0.67, top, d * 0.33, d);
+        } else {
+          ctx.fillStyle = eqPuck.p2;
+          ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+        }
       }
-
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = (p.type === 'queen') ? '#ffd166' : eqPuck.ring;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
-    });
 
-    // Draw Animated Striker Trail Particles
-    trailParticles.forEach(pt => {
+      // Outer Crisp Rim on Puck
       ctx.save();
-      ctx.globalAlpha = Math.max(0, pt.alpha);
-      ctx.fillStyle = pt.color;
-      ctx.shadowColor = pt.color;
-      ctx.shadowBlur = 8;
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      if (pt.shape === 'petal') {
-        ctx.ellipse(pt.x, pt.y, pt.r * 1.3, pt.r * 0.6, pt.x * 0.1, 0, Math.PI * 2);
-      } else {
-        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-      }
-      ctx.fill();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.stroke();
       ctx.restore();
     });
 
-    // Clean Carrom Disc Pool Aim Guideline
+    // 7. Draw LONG Continuous Glowing Comet Trail (Lamba Tail!)
+    const trailsOn = document.getElementById('opt-trails') ? document.getElementById('opt-trails').checked : true;
+    if (trailsOn && longTrailPoints.length > 1) {
+      const eqT = state.trailsList.find(t => t.id === state.equippedTrail) || state.trailsList[0];
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      for (let i = 1; i < longTrailPoints.length; i++) {
+        const p0 = longTrailPoints[i - 1];
+        const p1 = longTrailPoints[i];
+        const ratio = i / longTrailPoints.length; // 0 at tail tip, 1 near striker
+
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = eqT.colors[i % eqT.colors.length];
+        ctx.globalAlpha = Math.max(0, p1.life * ratio * 0.85);
+        ctx.lineWidth = Math.max(2, STRIKER_R * 1.65 * ratio);
+        ctx.shadowColor = eqT.colors[0];
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 8. Clean Carrom Disc Pool Aim Guideline
     if (isAiming) {
       const dx = dragStart.x - dragCurr.x;
       const dy = dragStart.y - dragCurr.y;
@@ -2560,15 +2632,15 @@
       ctx.restore();
     }
 
-    // Draw Equipped Striker
+    // 9. Draw Equipped Striker
     const eq = state.strikers.find(s => s.id === state.equippedStriker) || state.strikers[0];
     ctx.save();
     ctx.shadowColor = eq.rim;
-    ctx.shadowBlur = 10;
+    ctx.shadowBlur = 12;
     ctx.fillStyle = eq.color;
     ctx.beginPath(); ctx.arc(striker.x, striker.y, striker.r, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = eq.rim;
-    ctx.lineWidth = 2.8;
+    ctx.lineWidth = 3;
     ctx.stroke();
     ctx.font = '14px sans-serif';
     ctx.textAlign = 'center';
