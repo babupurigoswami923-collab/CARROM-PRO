@@ -121,7 +121,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .profile-cluster {
     display: flex;
@@ -185,7 +185,7 @@
     border: none;
     color: #ffd166;
     font-size: 10px;
-    padding: 2px 5px;
+    padding: 2px 6px;
     border-radius: 4px;
     cursor: pointer;
   }
@@ -227,7 +227,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .q-card {
     border-radius: 12px;
@@ -249,27 +249,27 @@
   .home-logo-wrap {
     display: flex;
     justify-content: center;
-    margin: 4px 0 12px;
+    margin: 2px 0 10px;
   }
   .home-logo-wrap .vk-logo-badge {
-    width: 96px;
-    height: 96px;
+    width: 88px;
+    height: 88px;
     margin-bottom: 0;
   }
-  .home-logo-wrap .vk-text { font-size: 34px; }
+  .home-logo-wrap .vk-text { font-size: 32px; }
 
   /* MODE BUTTONS */
   .mode-list {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 9px;
   }
   .wood-btn {
     background: linear-gradient(180deg, #c98642 0%, #995c22 50%, #7a4414 100%);
     border: 2px solid #f7c978;
     border-radius: 14px;
-    padding: 12px 16px;
+    padding: 11px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -283,7 +283,7 @@
     box-shadow: 0 2px 0 #4a2507;
   }
   .wood-btn span {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: 0.5px;
     text-shadow: 0 2px 3px rgba(0,0,0,0.6);
@@ -294,45 +294,96 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
   .mini-card {
     background: linear-gradient(180deg, #b87635, #754212);
     border: 1.5px solid #f2be6b;
     border-radius: 12px;
-    padding: 8px 4px;
+    padding: 7px 4px;
     text-align: center;
     box-shadow: 0 4px 0 #422005;
     cursor: pointer;
   }
   .mini-card:active { transform: translateY(2px); }
-  .mini-card .m-ico { font-size: 22px; }
-  .mini-card .m-lbl { font-size: 10px; font-weight: 800; margin-top: 3px; line-height: 1.1; }
+  .mini-card .m-ico { font-size: 20px; }
+  .mini-card .m-lbl { font-size: 10px; font-weight: 800; margin-top: 2px; line-height: 1.1; }
 
-  /* CHEST SLOTS */
+  /* ================= 3 CHEST SLOTS (CARROM POOL STYLE) ================= */
   .chest-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .chest-slot {
-    background: rgba(30, 12, 3, 0.7);
-    border: 1.5px dashed #b87c3e;
+    background: rgba(25, 10, 2, 0.75);
+    border: 1.5px dashed #99622e;
     border-radius: 12px;
-    padding: 10px 4px;
+    padding: 7px 4px;
     text-align: center;
-    color: #d4a373;
+    color: #b88b64;
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: transform 0.1s;
   }
-  .chest-slot.ready {
+  .chest-slot.locked-chest {
     border-style: solid;
-    border-color: #ffd166;
-    background: linear-gradient(180deg, #754212, #3d1e05);
+    border-color: #d49a59;
+    background: linear-gradient(180deg, #5e3010, #2b1304);
     color: #fff;
     cursor: pointer;
   }
+  .chest-slot.unlocking-chest {
+    border-style: solid;
+    border-color: #4cc9f0;
+    background: linear-gradient(180deg, #1b4965, #0d2536);
+    color: #fff;
+    cursor: pointer;
+  }
+  .chest-slot.ready-chest {
+    border-style: solid;
+    border-color: #2ec4b6;
+    background: linear-gradient(180deg, #1b7a6e, #0c3b35);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(46, 196, 182, 0.6);
+    cursor: pointer;
+    animation: pulseChest 1.3s infinite alternate;
+  }
+  @keyframes pulseChest {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+  }
+  .c-badge-top {
+    font-size: 8px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+  }
+  .c-badge-top.pro { background: #2d6a4f; color: #b7e4c7; }
+  .c-badge-top.master { background: #1d4ed8; color: #bfdbfe; }
+  .c-badge-top.supreme { background: #7e22ce; color: #f3e8ff; }
+
+  .c-action-pill {
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 8px;
+    width: 90%;
+  }
+  .c-action-pill.tap { background: #d98218; color: #fff; }
+  .c-action-pill.gems { background: #3a86ff; color: #fff; }
+  .c-action-pill.open { background: #2ec4b6; color: #000; }
 
   /* BOTTOM NAV BAR */
   .bottom-nav {
@@ -363,7 +414,127 @@
   }
   .nav-item span.n-ico { font-size: 18px; margin-bottom: 2px; }
 
-  /* ================= GAMEPLAY SCREEN (CARROM DISC POOL) ================= */
+  /* ================= CHEST OPENING REWARD SCREEN ================= */
+  #chest-open-screen {
+    background: radial-gradient(circle at center, #7a1c14 0%, #2b0704 80%, #120201 100%);
+    z-index: 80;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+  }
+  .chest-top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chest-type-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffd166;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+  .reward-card-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .pop-card {
+    width: 175px;
+    background: linear-gradient(180deg, #1d4ed8, #0f172a);
+    border: 3px solid #ffd166;
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255, 209, 102, 0.75);
+    position: relative;
+    animation: cardPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .pop-card.rare { background: linear-gradient(180deg, #8f4e1c, #3d1c05); border-color: #f4a261; }
+  .pop-card.currency { background: linear-gradient(180deg, #1b7a6e, #092e29); border-color: #2ec4b6; }
+  @keyframes cardPop {
+    from { transform: scale(0.3) translateY(80px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .card-qty-badge {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background: #ef233c;
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    border: 1.5px solid #fff;
+  }
+  .card-art {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 8px auto;
+    border: 3px solid #ffd166;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+  }
+  .card-prog-wrap {
+    width: 100%;
+    height: 14px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #ffd166;
+  }
+  .card-prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd166, #f59e0b);
+    transition: width 0.3s;
+  }
+  .card-prog-txt {
+    position: absolute;
+    inset: 0;
+    font-size: 9px;
+    font-weight: 900;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-shadow: 0 1px 2px #000;
+  }
+  .chest-visual-box {
+    text-align: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .chest-glow-icon {
+    font-size: 74px;
+    filter: drop-shadow(0 0 22px #ffd166);
+    animation: chestBounce 0.9s infinite alternate;
+  }
+  @keyframes chestBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+  }
+  .remaining-pill {
+    display: inline-block;
+    background: #fff;
+    color: #000;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 8px;
+    margin-left: 8px;
+  }
+
+  /* ================= GAMEPLAY SCREEN ================= */
   #game-screen {
     background: radial-gradient(circle at center, #0e5a63 0%, #063138 75%, #031c21 100%);
     padding: 10px;
@@ -458,7 +629,6 @@
   .puck-badge.white { background: radial-gradient(circle at 30% 30%, #fff, #d9c3a3); }
   .puck-badge.black { background: radial-gradient(circle at 30% 30%, #555, #111); }
 
-  /* POT BANNER */
   .pot-box {
     background: linear-gradient(180deg, #167982, #0b464d);
     border: 2px solid #ffd166;
@@ -495,7 +665,6 @@
     margin: 2px 0;
   }
 
-  /* CANVAS WRAPPER */
   .board-wrap {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -512,7 +681,6 @@
     touch-action: none;
   }
 
-  /* STRIKER SLIDER */
   .slider-section {
     padding: 2px 16px;
     text-align: center;
@@ -576,9 +744,7 @@
     justify-content: space-between;
     align-items: center;
   }
-  .lucky-title-wrap {
-    text-align: center;
-  }
+  .lucky-title-wrap { text-align: center; }
   .lucky-title {
     font-size: 26px;
     font-weight: 900;
@@ -588,11 +754,7 @@
     -webkit-text-fill-color: transparent;
     line-height: 1.1;
   }
-  .lucky-sub {
-    font-size: 11px;
-    color: #e0fbfc;
-    font-weight: 600;
-  }
+  .lucky-sub { font-size: 11px; color: #e0fbfc; font-weight: 600; }
   .prize-legend {
     display: flex;
     justify-content: center;
@@ -610,12 +772,7 @@
     align-items: center;
     gap: 5px;
   }
-  .dot-ind {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    display: inline-block;
-  }
+  .dot-ind { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
   .lucky-banner-bottom {
     background: linear-gradient(90deg, #5a189a, #9d4edd, #5a189a);
     border: 1.5px solid #ffd166;
@@ -692,10 +849,14 @@
     border: 2px solid #2ec4b6;
     box-shadow: 0 0 12px rgba(46, 196, 182, 0.5);
   }
+  .s-card.legendary {
+    background: linear-gradient(180deg, #1d3557, #0b132b);
+    border-color: #ffd166;
+  }
   .rarity {
     font-size: 8px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     color: #ffd166;
   }
   .s-preview {
@@ -733,6 +894,17 @@
   .btn-use.active { background: #2ec4b6; color: #000; }
   .btn-buy { background: linear-gradient(180deg, #ffd166, #d98218); color: #240f04; }
   .btn-upg { background: linear-gradient(180deg, #4cc9f0, #3a86ff); color: #fff; }
+  .card-mini-bar {
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 3px;
+    margin-top: 5px;
+    color: #ffd166;
+    border: 1px solid rgba(255,209,102,0.4);
+  }
 
   /* MODALS */
   .modal-overlay {
@@ -798,7 +970,7 @@
     border-radius: 20px;
     font-size: 11px;
     font-weight: 800;
-    z-index: 90;
+    z-index: 95;
     display: none;
     white-space: nowrap;
   }
@@ -843,11 +1015,11 @@
       <div class="currency-stack">
         <div class="pill-currency">
           <span>🪙 <span id="coin-display">2000</span></span>
-          <div class="plus-circle" onclick="playClick(); showToast('Win matches or chests to earn Coins!')">+</div>
+          <div class="plus-circle" onclick="playClick(); showToast('Win matches or open chests to earn Coins!')">+</div>
         </div>
         <div class="pill-currency">
           <span>💎 <span id="gem-display">50</span></span>
-          <div class="plus-circle" onclick="playClick(); showToast('Play Lucky Shot to win Gems!')">+</div>
+          <div class="plus-circle" onclick="playClick(); showToast('Play Lucky Shot or open chests for Gems!')">+</div>
         </div>
       </div>
     </div>
@@ -863,10 +1035,10 @@
         <div class="title">Lucky Shot</div>
         <div class="sub">Win Gems!</div>
       </div>
-      <div class="q-card red" onclick="playClick(); showToast('Rank #12 in Rajasthan! 🏆')">
-        <div class="icon">🏆</div>
-        <div class="title">Leaderboards</div>
-        <div class="sub">Rankings</div>
+      <div class="q-card red" onclick="playClick(); openShop('chests')">
+        <div class="icon">🧰</div>
+        <div class="title">Chest Store</div>
+        <div class="sub">Pro & Supreme</div>
       </div>
     </div>
 
@@ -907,26 +1079,14 @@
       </div>
     </div>
 
-    <div class="chest-row">
-      <div class="chest-slot ready" id="daily-chest" onclick="playClick(); openChest(this)">
-        <div style="font-size:18px;">🧰</div>
-        <div>Tap to Open</div>
-      </div>
-      <div class="chest-slot">
-        <div style="font-size:16px;">🔒</div>
-        <div>Chest Slot</div>
-      </div>
-      <div class="chest-slot">
-        <div style="font-size:16px;">🔒</div>
-        <div>Chest Slot</div>
-      </div>
-    </div>
+    <!-- 3 MATCH REWARD CHEST SLOTS -->
+    <div class="chest-row" id="chest-slots-container"></div>
 
     <div class="bottom-nav">
       <div class="nav-item active" onclick="playClick(); switchScreen('home-screen')">
         <span class="n-ico">🏠</span>Home
       </div>
-      <div class="nav-item" onclick="playClick(); openShop()">
+      <div class="nav-item" onclick="playClick(); openShop('strikers')">
         <span class="n-ico">🎒</span>Equipment
       </div>
       <div class="nav-item" onclick="playClick(); openModal('settings-modal')">
@@ -941,7 +1101,27 @@
     </div>
   </div>
 
-  <!-- 3. GAMEPLAY SCREEN (CARROM DISC POOL) -->
+  <!-- 3. CHEST OPENING ANIMATION SCREEN -->
+  <div id="chest-open-screen" class="screen" onclick="nextChestCard()">
+    <div class="chest-top-bar">
+      <div class="chest-type-title" id="open-chest-title">PRO CHEST</div>
+      <div class="pill-currency">
+        <span>💎 <span id="co-gems">50</span></span> &nbsp;|&nbsp;
+        <span>🪙 <span id="co-coins">2000</span></span>
+      </div>
+    </div>
+
+    <div class="reward-card-stage" id="reward-card-stage"></div>
+
+    <div class="chest-visual-box">
+      <div class="chest-glow-icon" id="open-chest-emoji">🧰</div>
+      <div style="font-size:15px; font-weight:800; color:#fff; margin-top:4px;">
+        Tap chest to collect <span class="remaining-pill" id="cards-left-pill">3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. GAMEPLAY SCREEN (CARROM DISC POOL) -->
   <div id="game-screen" class="screen">
     <div class="match-header">
       <div class="player-hud">
@@ -1002,7 +1182,7 @@
     </div>
   </div>
 
-  <!-- 4. LUCKY SHOT MINI-GAME SCREEN -->
+  <!-- 5. LUCKY SHOT MINI-GAME SCREEN -->
   <div id="lucky-screen" class="screen">
     <div class="lucky-header">
       <button class="edit-btn" style="font-size:13px; padding:6px 12px; font-weight:800;" onclick="playClick(); switchScreen('home-screen')">← Back</button>
@@ -1036,10 +1216,10 @@
     </div>
   </div>
 
-  <!-- 5. EQUIPMENT / SHOP SCREEN -->
+  <!-- 6. EQUIPMENT / SHOP SCREEN -->
   <div id="shop-screen" class="screen">
     <div class="shop-header">
-      <h2>🎒 Equipment</h2>
+      <h2>🎒 Equipment & Shop</h2>
       <div class="pill-currency">
         <span>💎 <span id="shop-gems">50</span></span> &nbsp;|&nbsp;
         <span>🪙 <span id="shop-coins">2000</span></span>
@@ -1049,15 +1229,15 @@
     <div class="collection-bar">
       <div>
         <div style="font-size:12px; font-weight:800; color:#ffd166;">Collection Power</div>
-        <div style="font-size:10px; color:#d4a373;">Upgrade strikers to boost Force & Aim!</div>
+        <div style="font-size:10px; color:#d4a373;">Collect cards from Chests to unlock Legendary Strikers!</div>
       </div>
       <button class="edit-btn" style="font-size:12px; padding:4px 8px;" onclick="playClick(); openModal('info-modal')">ℹ️ Info</button>
     </div>
 
     <div class="tabs-row">
-      <button class="tab-btn active">Strikers</button>
-      <button class="tab-btn" onclick="playClick(); showToast('Classic Disc Pool Pucks Active')">Pucks</button>
-      <button class="tab-btn" onclick="playClick(); showToast('Teak Wood Pro Board Active')">Boards</button>
+      <button class="tab-btn active" id="tab-strikers" onclick="playClick(); switchShopTab('strikers')">Strikers</button>
+      <button class="tab-btn" id="tab-pucks" onclick="playClick(); switchShopTab('pucks')">Pucks</button>
+      <button class="tab-btn" id="tab-chests" onclick="playClick(); switchShopTab('chests')">Chests</button>
     </div>
 
     <div class="striker-grid" id="striker-grid"></div>
@@ -1127,7 +1307,7 @@
     <div class="modal-box" style="text-align:center;">
       <div style="font-size:46px; margin-bottom:6px;" id="res-icon">🏆</div>
       <h3 id="res-title">VICTORY!</h3>
-      <p style="font-size:13px; color:#ffe8a3; margin-bottom:14px;" id="res-sub">You won +2,000 Coins!</p>
+      <p style="font-size:13px; color:#ffe8a3; margin-bottom:14px;" id="res-sub">You won +2,000 Coins & a Chest!</p>
       <button class="wood-btn" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="playClick(); closeModals(); resetBoard();">
         <span>PLAY AGAIN</span>
       </button>
@@ -1140,10 +1320,10 @@
   <!-- STRIKER INFO MODAL -->
   <div id="info-modal" class="modal-overlay">
     <div class="modal-box">
-      <h3>Striker Info</h3>
-      <p style="font-size:12px; margin-bottom:8px;"><b style="color:#ffd166;">Force:</b> The strength and speed of each shot.</p>
-      <p style="font-size:12px; margin-bottom:8px;"><b style="color:#ffd166;">Aim:</b> The length of the aim guideline.</p>
-      <p style="font-size:12px; margin-bottom:14px;"><b style="color:#ffd166;">Upgrade:</b> Increases striker level, shot force, and aim length.</p>
+      <h3>Chests & Cards Info</h3>
+      <p style="font-size:12px; margin-bottom:8px;"><b style="color:#ffd166;">Win Matches:</b> Every victory drops a Pro, Master, or Supreme Chest into your slots.</p>
+      <p style="font-size:12px; margin-bottom:8px;"><b style="color:#ffd166;">Unlock Timer:</b> Tap a chest to start unlocking, or use Gems to Open Now.</p>
+      <p style="font-size:12px; margin-bottom:14px;"><b style="color:#ffd166;">Card Collection:</b> Collect Striker & Puck cards from chests to unlock Legendary items!</p>
       <button class="wood-btn" style="width:100%; justify-content:center;" onclick="playClick(); closeModals()">
         <span>GOT IT</span>
       </button>
@@ -1152,7 +1332,7 @@
 </div>
 
 <script>
-  /* ================= CARROM DISC POOL SOUND ENGINE (WEB AUDIO API) ================= */
+  /* ================= CARROM DISC POOL SOUND ENGINE ================= */
   let audioCtx = null;
   function initAudio() {
     if (!audioCtx) {
@@ -1161,7 +1341,6 @@
     }
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   }
-
   function soundEnabled() {
     const el = document.getElementById('opt-sound');
     return el ? el.checked : true;
@@ -1183,15 +1362,12 @@
     osc.start(now); osc.stop(now + 0.05);
   }
 
-  // Crisp Carrom Disc Clack Sound
   function playClack(intensity = 1) {
     if (!soundEnabled()) return;
     initAudio();
     if (!audioCtx) return;
     const vol = Math.min(0.65, Math.max(0.05, intensity * 0.45));
     const now = audioCtx.currentTime;
-
-    // High resonant acrylic/wood click
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
@@ -1202,7 +1378,6 @@
     osc.connect(gain); gain.connect(audioCtx.destination);
     osc.start(now); osc.stop(now + 0.042);
 
-    // Body knock harmonic
     const osc2 = audioCtx.createOscillator();
     const gain2 = audioCtx.createGain();
     osc2.type = 'triangle';
@@ -1214,7 +1389,6 @@
     osc2.start(now); osc2.stop(now + 0.055);
   }
 
-  // Wooden Frame Bounce Sound
   function playWallThud(intensity = 1) {
     if (!soundEnabled()) return;
     initAudio();
@@ -1232,7 +1406,6 @@
     osc.start(now); osc.stop(now + 0.07);
   }
 
-  // Puck Drop into Pocket Sound
   function playPocketSound() {
     if (!soundEnabled()) return;
     initAudio();
@@ -1247,20 +1420,22 @@
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
     osc.connect(gain); gain.connect(audioCtx.destination);
     osc.start(now); osc.stop(now + 0.16);
+  }
 
-    setTimeout(() => {
-      if (!audioCtx) return;
-      const t = audioCtx.currentTime;
-      const o2 = audioCtx.createOscillator();
-      const g2 = audioCtx.createGain();
-      o2.type = 'triangle';
-      o2.frequency.setValueAtTime(780, t);
-      o2.frequency.exponentialRampToValueAtTime(1180, t + 0.12);
-      g2.gain.setValueAtTime(0.25, t);
-      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
-      o2.connect(g2); g2.connect(audioCtx.destination);
-      o2.start(t); o2.stop(t + 0.14);
-    }, 75);
+  function playCardRevealSound() {
+    if (!soundEnabled()) return;
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(480, now);
+    osc.frequency.exponentialRampToValueAtTime(980, now + 0.16);
+    gain.gain.setValueAtTime(0.32, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.19);
   }
 
   function playWinFanfare() {
@@ -1289,27 +1464,37 @@
     avatar: '🦁',
     level: 1,
     coins: 2000,
-    gems: 50,
+    gems: 150,
     luckyShots: 3,
     equippedStriker: 'star',
-    gameMode: 'Disc Pool',
-    opponentType: 'CPU',
+    equippedPuck: 'classic',
+    // 3 Chest Slots: null | { type: 'pro'|'master'|'supreme', status: 'locked'|'unlocking'|'ready', unlockEnd: timestamp, gemCost: num }
+    chestSlots: [
+      { type: 'pro', status: 'ready', unlockEnd: 0, gemCost: 10 },
+      null,
+      null
+    ],
     strikers: [
-      { id: 'blaze', name: 'Blaze', rarity: 'STANDARD', color: '#e63946', icon: '✳️', force: 4, aim: 4, level: 1, owned: true, price: 0, upgCost: 300 },
-      { id: 'vision', name: 'Vision', rarity: 'RARE', color: '#f4a261', icon: '🎯', force: 5, aim: 6, level: 1, owned: false, price: 300, upgCost: 400 },
-      { id: 'sunshine', name: 'Sunshine', rarity: 'STANDARD', color: '#ffd166', icon: '☀️', force: 5, aim: 5, level: 1, owned: false, price: 400, upgCost: 450 },
-      { id: 'sapphire', name: 'Sapphire', rarity: 'RARE', color: '#3a86ff', icon: '💠', force: 6, aim: 7, level: 1, owned: false, price: 900, upgCost: 600 },
-      { id: 'star', name: 'S.T.A.R.', rarity: 'RARE', color: '#2ec4b6', icon: '⭐', force: 7, aim: 8, level: 1, owned: true, price: 600, upgCost: 600 },
-      { id: 'taj', name: 'Taj', rarity: 'STANDARD', color: '#2b2d42', icon: '👑', force: 6, aim: 6, level: 1, owned: false, price: 600, upgCost: 500 },
-      { id: 'chakra', name: 'Chakra', rarity: 'STANDARD', color: '#2a9d8f', icon: '☸️', force: 6, aim: 7, level: 1, owned: false, price: 700, upgCost: 550 },
-      { id: 'zen', name: 'Zen', rarity: 'STANDARD', color: '#e76f51', icon: '☯️', force: 7, aim: 7, level: 1, owned: false, price: 800, upgCost: 650 },
-      { id: 'thunder', name: 'Thunder', rarity: 'EPIC', color: '#7209b7', icon: '⚡', force: 9, aim: 9, level: 1, owned: false, price: 2500, upgCost: 1200 }
+      { id: 'blaze', name: 'Blaze', rarity: 'STANDARD', color: '#e63946', icon: '✳️', force: 4, aim: 4, level: 1, owned: true, cards: 0, reqCards: 5, upgCost: 300 },
+      { id: 'vision', name: 'Vision', rarity: 'RARE', color: '#f4a261', icon: '🎯', force: 5, aim: 6, level: 1, owned: false, cards: 2, reqCards: 6, upgCost: 400 },
+      { id: 'sunshine', name: 'Sunshine', rarity: 'STANDARD', color: '#ffd166', icon: '☀️', force: 5, aim: 5, level: 1, owned: false, cards: 3, reqCards: 5, upgCost: 450 },
+      { id: 'sapphire', name: 'Sapphire', rarity: 'RARE', color: '#3a86ff', icon: '💠', force: 6, aim: 7, level: 1, owned: false, cards: 1, reqCards: 8, upgCost: 600 },
+      { id: 'star', name: 'S.T.A.R.', rarity: 'RARE', color: '#2ec4b6', icon: '⭐', force: 7, aim: 8, level: 1, owned: true, cards: 2, reqCards: 8, upgCost: 600 },
+      { id: 'taj', name: 'Taj', rarity: 'STANDARD', color: '#2b2d42', icon: '👑', force: 6, aim: 6, level: 1, owned: false, cards: 0, reqCards: 6, upgCost: 500 },
+      { id: 'rudra', name: 'Rudra', rarity: 'LEGENDARY', color: '#d62828', icon: '👹', force: 9, aim: 8, level: 1, owned: false, cards: 4, reqCards: 12, upgCost: 1000 },
+      { id: 'eternal', name: 'Eternal', rarity: 'LEGENDARY', color: '#0096c7', icon: '🐉', force: 9, aim: 9, level: 1, owned: false, cards: 2, reqCards: 12, upgCost: 1100 },
+      { id: 'regal', name: 'Regal', rarity: 'LEGENDARY', color: '#7209b7', icon: '🦁', force: 10, aim: 9, level: 1, owned: false, cards: 1, reqCards: 15, upgCost: 1200 }
+    ],
+    pucksList: [
+      { id: 'classic', name: 'Classic Wood', rarity: 'STANDARD', icon: '⚪', owned: true, cards: 0, reqCards: 5 },
+      { id: 'sherbet', name: 'Sherbet', rarity: 'RARE', icon: '🟢', owned: false, cards: 7, reqCards: 10 },
+      { id: 'royal', name: 'Royal Gold', rarity: 'EPIC', icon: '🟡', owned: false, cards: 2, reqCards: 12 }
     ]
   };
 
-  let state = JSON.parse(localStorage.getItem('vk_carrom_save')) || defaultState;
+  let state = JSON.parse(localStorage.getItem('vk_carrom_v3')) || defaultState;
   function saveState() {
-    localStorage.setItem('vk_carrom_save', JSON.stringify(state));
+    localStorage.setItem('vk_carrom_v3', JSON.stringify(state));
   }
 
   /* ================= SPLASH LOADER ================= */
@@ -1322,7 +1507,7 @@
       clearInterval(loadInt);
       setTimeout(() => switchScreen('home-screen'), 300);
     }
-  }, 160);
+  }, 150);
 
   function switchScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -1335,7 +1520,7 @@
     t.innerText = msg;
     t.style.display = 'block';
     clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2200);
+    window.toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2300);
   }
 
   function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -1346,6 +1531,8 @@
     document.getElementById('gem-display').innerText = state.gems;
     document.getElementById('shop-coins').innerText = state.coins;
     document.getElementById('shop-gems').innerText = state.gems;
+    document.getElementById('co-coins').innerText = state.coins;
+    document.getElementById('co-gems').innerText = state.gems;
     document.getElementById('lucky-gems').innerText = state.gems;
     document.getElementById('lucky-shots-left').innerText = state.luckyShots;
     document.getElementById('home-username').innerText = state.username;
@@ -1354,7 +1541,280 @@
     document.getElementById('p1-hud-lvl').innerText = state.level;
     document.getElementById('p1-hud-name').innerText = state.username;
     document.getElementById('p1-av-ico').innerText = state.avatar;
+    renderChestSlots();
     saveState();
+  }
+
+  /* ================= 3 CHEST SLOTS & TIMER ENGINE ================= */
+  const chestMeta = {
+    pro: { title: 'Pro Chest', icon: '🟩', waitSec: 15, gemInstant: 10, cardsCount: 3 },
+    master: { title: 'Master Chest', icon: '🟦', waitSec: 30, gemInstant: 20, cardsCount: 4 },
+    supreme: { title: 'Supreme Chest', icon: '🟪', waitSec: 45, gemInstant: 35, cardsCount: 5 }
+  };
+
+  function awardMatchChest() {
+    const emptyIdx = state.chestSlots.findIndex(s => s === null);
+    if (emptyIdx === -1) {
+      showToast('Chest Slots Full! Open a chest to make space.');
+      return null;
+    }
+    const roll = Math.random();
+    const type = roll < 0.55 ? 'pro' : (roll < 0.88 ? 'master' : 'supreme');
+    const meta = chestMeta[type];
+    state.chestSlots[emptyIdx] = {
+      type,
+      status: 'locked',
+      unlockEnd: 0,
+      gemCost: meta.gemInstant
+    };
+    saveState();
+    return meta.title;
+  }
+
+  function renderChestSlots() {
+    const container = document.getElementById('chest-slots-container');
+    if (!container) return;
+    container.innerHTML = '';
+    const now = Date.now();
+
+    state.chestSlots.forEach((slot, idx) => {
+      const div = document.createElement('div');
+      if (!slot) {
+        div.className = 'chest-slot';
+        div.innerHTML = `<div style="font-size:15px;">🔒</div><div>Chest Slot</div>`;
+      } else {
+        const meta = chestMeta[slot.type];
+        if (slot.status === 'unlocking' && now >= slot.unlockEnd) {
+          slot.status = 'ready';
+          saveState();
+        }
+
+        if (slot.status === 'locked') {
+          div.className = 'chest-slot locked-chest';
+          div.onclick = () => { playClick(); startUnlockChest(idx); };
+          div.innerHTML = `
+            <span class="c-badge-top ${slot.type}">${meta.title}</span>
+            <div style="font-size:22px;">🧰</div>
+            <div class="c-action-pill tap">Tap to Unlock (${meta.waitSec}s)</div>
+          `;
+        } else if (slot.status === 'unlocking') {
+          const rem = Math.max(1, Math.ceil((slot.unlockEnd - now) / 1000));
+          div.className = 'chest-slot unlocking-chest';
+          div.onclick = () => { playClick(); instantOpenWithGems(idx); };
+          div.innerHTML = `
+            <span class="c-badge-top ${slot.type}">⏳ ${rem}s Left</span>
+            <div style="font-size:22px;">🧰</div>
+            <div class="c-action-pill gems">Open Now 💎 ${slot.gemCost}</div>
+          `;
+        } else {
+          div.className = 'chest-slot ready-chest';
+          div.onclick = () => { playClick(); triggerChestOpening(slot.type, idx); };
+          div.innerHTML = `
+            <span class="c-badge-top ${slot.type}">READY!</span>
+            <div style="font-size:22px;">🎁</div>
+            <div class="c-action-pill open">OPEN NOW</div>
+          `;
+        }
+      }
+      container.appendChild(div);
+    });
+  }
+
+  setInterval(() => {
+    if (document.getElementById('home-screen').classList.contains('active')) {
+      renderChestSlots();
+    }
+  }, 1000);
+
+  function startUnlockChest(idx) {
+    const slot = state.chestSlots[idx];
+    if (!slot) return;
+    // Check if another chest is already unlocking
+    const alreadyUnlocking = state.chestSlots.some(s => s && s.status === 'unlocking');
+    if (alreadyUnlocking) {
+      // Allow instant gem unlock on second chest
+      instantOpenWithGems(idx);
+      return;
+    }
+    const meta = chestMeta[slot.type];
+    slot.status = 'unlocking';
+    slot.unlockEnd = Date.now() + meta.waitSec * 1000;
+    updateUI();
+    showToast(`⏳ ${meta.title} unlocking in ${meta.waitSec}s!`);
+  }
+
+  function instantOpenWithGems(idx) {
+    const slot = state.chestSlots[idx];
+    if (!slot) return;
+    if (state.gems >= slot.gemCost) {
+      state.gems -= slot.gemCost;
+      triggerChestOpening(slot.type, idx);
+    } else {
+      showToast(`Need ${slot.gemCost} Gems to open now! Play Lucky Shot.`);
+    }
+  }
+
+  /* ================= CHEST OPENING REWARD REVEAL SEQUENCE ================= */
+  let pendingCards = [];
+  let activeChestType = 'pro';
+
+  function buyShopChest(type, gemPrice) {
+    if (state.gems < gemPrice) {
+      showToast(`Not enough Gems! Need ${gemPrice} Gems.`);
+      return;
+    }
+    state.gems -= gemPrice;
+    triggerChestOpening(type, -1);
+  }
+
+  function triggerChestOpening(type, slotIdx) {
+    if (slotIdx >= 0) {
+      state.chestSlots[slotIdx] = null;
+    }
+    activeChestType = type;
+    const meta = chestMeta[type];
+    document.getElementById('open-chest-title').innerText = meta.title.toUpperCase();
+    document.getElementById('open-chest-emoji').innerText = type === 'supreme' ? '👑' : (type === 'master' ? '💎' : '🧰');
+
+    // Generate reward cards: Coins + Gems + Striker Cards + Puck Cards
+    pendingCards = [];
+    const coinAmt = type === 'supreme' ? 2500 : (type === 'master' ? 1200 : 500);
+    const gemAmt = type === 'supreme' ? 40 : (type === 'master' ? 18 : 8);
+
+    pendingCards.push({
+      kind: 'coins',
+      name: 'Gold Coins',
+      rarity: 'TREASURE',
+      qty: coinAmt,
+      icon: '🪙',
+      color: '#d98218'
+    });
+
+    pendingCards.push({
+      kind: 'gems',
+      name: 'Royal Gems',
+      rarity: 'TREASURE',
+      qty: gemAmt,
+      icon: '💎',
+      color: '#3a86ff'
+    });
+
+    // Pick 1 or 2 random Strikers to award cards
+    const strikerPool = type === 'supreme'
+      ? state.strikers
+      : state.strikers.filter(s => s.rarity !== 'LEGENDARY' || Math.random() < 0.35);
+    const sPick = strikerPool[Math.floor(Math.random() * strikerPool.length)];
+    const sQty = type === 'supreme' ? 4 : (type === 'master' ? 3 : 2);
+    pendingCards.push({
+      kind: 'striker',
+      ref: sPick,
+      qty: sQty
+    });
+
+    // Pick 1 Puck Card for Master/Supreme
+    if (type !== 'pro') {
+      const pPick = state.pucksList[Math.floor(Math.random() * state.pucksList.length)];
+      pendingCards.push({
+        kind: 'puck',
+        ref: pPick,
+        qty: type === 'supreme' ? 4 : 2
+      });
+    }
+
+    switchScreen('chest-open-screen');
+    nextChestCard();
+  }
+
+  function nextChestCard() {
+    if (pendingCards.length === 0) {
+      playWinFanfare();
+      switchScreen('home-screen');
+      showToast('All Chest Rewards Collected! 🎉');
+      return;
+    }
+
+    playCardRevealSound();
+    const card = pendingCards.shift();
+    document.getElementById('cards-left-pill').innerText = pendingCards.length;
+    const stage = document.getElementById('reward-card-stage');
+
+    if (card.kind === 'coins') {
+      state.coins += card.qty;
+      updateUI();
+      stage.innerHTML = `
+        <div class="pop-card currency">
+          <div class="card-qty-badge">+${card.qty}</div>
+          <div style="font-size:15px; font-weight:900; color:#ffd166;">${card.name}</div>
+          <div style="font-size:10px; font-weight:800; color:#a8e6cf;">${card.rarity}</div>
+          <div class="card-art" style="background:${card.color};">${card.icon}</div>
+          <div style="font-size:11px; font-weight:700;">Added to Balance!</div>
+        </div>
+      `;
+    } else if (card.kind === 'gems') {
+      state.gems += card.qty;
+      updateUI();
+      stage.innerHTML = `
+        <div class="pop-card currency">
+          <div class="card-qty-badge">+${card.qty}</div>
+          <div style="font-size:15px; font-weight:900; color:#ffd166;">${card.name}</div>
+          <div style="font-size:10px; font-weight:800; color:#a8e6cf;">${card.rarity}</div>
+          <div class="card-art" style="background:${card.color};">${card.icon}</div>
+          <div style="font-size:11px; font-weight:700;">Added to Balance!</div>
+        </div>
+      `;
+    } else if (card.kind === 'striker') {
+      const s = card.ref;
+      s.cards += card.qty;
+      let statusMsg = 'Find more in chests!';
+      if (!s.owned && s.cards >= s.reqCards) {
+        s.owned = true;
+        s.cards = 0;
+        statusMsg = '🎉 NEW STRIKER UNLOCKED!';
+      } else if (s.owned && s.cards >= s.reqCards) {
+        s.level++;
+        s.force = Math.min(10, s.force + 1);
+        s.aim = Math.min(10, s.aim + 1);
+        s.cards = 0;
+        statusMsg = `⚡ LEVELED UP TO LV.${s.level}!`;
+      }
+      updateUI();
+      const pct = Math.min(100, Math.round((s.cards / s.reqCards) * 100));
+      stage.innerHTML = `
+        <div class="pop-card ${s.rarity === 'LEGENDARY' ? '' : 'rare'}">
+          <div class="card-qty-badge">x${card.qty}</div>
+          <div style="font-size:16px; font-weight:900; color:#fff;">${s.name.toUpperCase()}</div>
+          <div style="font-size:10px; font-weight:800; color:#ffd166;">${s.rarity}</div>
+          <div class="card-art" style="background:${s.color};">${s.icon}</div>
+          <div style="font-size:10px; color:#ffe8a3;">Force: ${s.force}/10 • Aim: ${s.aim}/10</div>
+          <div style="font-size:10px; font-weight:800; color:#2ec4b6; margin-top:4px;">${statusMsg}</div>
+          <div class="card-prog-wrap">
+            <div class="card-prog-fill" style="width:${s.owned ? 100 : pct}%;"></div>
+            <div class="card-prog-txt">${s.owned ? 'UNLOCKED ✓' : `${s.cards}/${s.reqCards}`}</div>
+          </div>
+        </div>
+      `;
+    } else if (card.kind === 'puck') {
+      const p = card.ref;
+      p.cards += card.qty;
+      if (!p.owned && p.cards >= p.reqCards) {
+        p.owned = true;
+      }
+      updateUI();
+      const pct = Math.min(100, Math.round((p.cards / p.reqCards) * 100));
+      stage.innerHTML = `
+        <div class="pop-card rare">
+          <div class="card-qty-badge">x${card.qty}</div>
+          <div style="font-size:16px; font-weight:900; color:#fff;">${p.name}</div>
+          <div style="font-size:10px; font-weight:800; color:#ffd166;">${p.rarity} PUCK</div>
+          <div class="card-art" style="background:#2d6a4f;">${p.icon}</div>
+          <div style="font-size:10px; color:#ffe8a3;">Find it in chests!</div>
+          <div class="card-prog-wrap">
+            <div class="card-prog-fill" style="width:${pct}%;"></div>
+            <div class="card-prog-txt">${p.owned ? 'UNLOCKED ✓' : `${p.cards}/${p.reqCards}`}</div>
+          </div>
+        </div>
+      `;
+    }
   }
 
   /* ================= PROFILE & REWARD ACTIONS ================= */
@@ -1374,7 +1834,7 @@
   }
   function claimDailyReward() {
     if (state.dailyClaimed) {
-      showToast('Daily Reward already collected today!');
+      showToast('Daily Reward already collected!');
       return;
     }
     state.dailyClaimed = true;
@@ -1383,53 +1843,86 @@
     playWinFanfare();
     showToast('Daily Reward: +500 Coins! 🎁');
   }
-  function openChest(el) {
-    if (!el.classList.contains('ready')) return;
-    el.classList.remove('ready');
-    el.innerHTML = `<div style="font-size:16px;">🔒</div><div>Empty</div>`;
-    state.coins += 750;
-    state.gems += 5;
-    updateUI();
-    playWinFanfare();
-    showToast('🧰 Chest Opened: +750 Coins & +5 Gems!');
-  }
 
-  /* ================= SHOP / EQUIPMENT ================= */
-  function openShop() {
-    renderShop();
+  /* ================= SHOP / EQUIPMENT TABS ================= */
+  let currentShopTab = 'strikers';
+  function openShop(tab = 'strikers') {
+    currentShopTab = tab;
+    switchShopTab(tab);
     switchScreen('shop-screen');
   }
+
+  function switchShopTab(tab) {
+    currentShopTab = tab;
+    document.getElementById('tab-strikers').classList.toggle('active', tab === 'strikers');
+    document.getElementById('tab-pucks').classList.toggle('active', tab === 'pucks');
+    document.getElementById('tab-chests').classList.toggle('active', tab === 'chests');
+    renderShop();
+  }
+
   function renderShop() {
     const grid = document.getElementById('striker-grid');
     grid.innerHTML = '';
-    state.strikers.forEach(s => {
-      const isEq = state.equippedStriker === s.id;
-      const card = document.createElement('div');
-      card.className = 's-card' + (isEq ? ' equipped' : '');
-      card.innerHTML = `
-        <div class="rarity">${s.rarity} • Lv.${s.level}</div>
-        <div class="s-preview" style="background:${s.color};">${s.icon}</div>
-        <div class="s-name">${s.name}</div>
-        <div class="stat-line"><span>Force</span><span>${'🟩'.repeat(Math.min(5, Math.ceil(s.force/2)))}</span></div>
-        <div class="stat-line"><span>Aim</span><span>${'🟨'.repeat(Math.min(5, Math.ceil(s.aim/2)))}</span></div>
-        ${s.owned ? `
-          <button class="btn-use ${isEq ? 'active' : ''}" onclick="playClick(); equipStriker('${s.id}')">${isEq ? '✓ Using' : 'Use'}</button>
-          <button class="btn-upg" onclick="playClick(); upgradeStriker('${s.id}')">⬆️ 🪙 ${s.upgCost}</button>
-        ` : `
-          <button class="btn-buy" onclick="playClick(); buyStriker('${s.id}')">🪙 ${s.price}</button>
-        `}
-      `;
-      grid.appendChild(card);
-    });
+
+    if (currentShopTab === 'strikers') {
+      state.strikers.forEach(s => {
+        const isEq = state.equippedStriker === s.id;
+        const card = document.createElement('div');
+        card.className = 's-card' + (isEq ? ' equipped' : '') + (s.rarity === 'LEGENDARY' ? ' legendary' : '');
+        card.innerHTML = `
+          <div class="rarity">${s.rarity} • Lv.${s.level}</div>
+          <div class="s-preview" style="background:${s.color};">${s.icon}</div>
+          <div class="s-name">${s.name}</div>
+          <div class="stat-line"><span>Force</span><span>${'🟩'.repeat(Math.min(5, Math.ceil(s.force/2)))}</span></div>
+          <div class="stat-line"><span>Aim</span><span>${'🟨'.repeat(Math.min(5, Math.ceil(s.aim/2)))}</span></div>
+          ${s.owned ? `
+            <button class="btn-use ${isEq ? 'active' : ''}" onclick="playClick(); equipStriker('${s.id}')">${isEq ? '✓ Using' : 'Use'}</button>
+            <button class="btn-upg" onclick="playClick(); upgradeStriker('${s.id}')">⬆️ 🪙 ${s.upgCost}</button>
+          ` : `
+            <div class="card-mini-bar">Cards: ${s.cards}/${s.reqCards} (Chests)</div>
+          `}
+        `;
+        grid.appendChild(card);
+      });
+    } else if (currentShopTab === 'pucks') {
+      state.pucksList.forEach(p => {
+        const isEq = state.equippedPuck === p.id;
+        const card = document.createElement('div');
+        card.className = 's-card' + (isEq ? ' equipped' : '');
+        card.innerHTML = `
+          <div class="rarity">${p.rarity}</div>
+          <div class="s-preview" style="background:#2d6a4f;">${p.icon}</div>
+          <div class="s-name">${p.name}</div>
+          ${p.owned ? `
+            <button class="btn-use ${isEq ? 'active' : ''}" onclick="playClick(); state.equippedPuck='${p.id}'; renderShop();">${isEq ? '✓ Using' : 'Use'}</button>
+          ` : `
+            <div class="card-mini-bar">Cards: ${p.cards}/${p.reqCards} (Chests)</div>
+          `}
+        `;
+        grid.appendChild(card);
+      });
+    } else if (currentShopTab === 'chests') {
+      const chests = [
+        { type: 'pro', name: 'Pro Chest', icon: '🟩', price: 100, desc: '3 Cards + Coins' },
+        { type: 'master', name: 'Master Chest', icon: '🟦', price: 200, desc: '4 Cards + Rare' },
+        { type: 'supreme', name: 'Supreme Chest', icon: '🟪', price: 520, desc: '5 Cards + Legendary' }
+      ];
+      chests.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 's-card legendary';
+        card.innerHTML = `
+          <div class="rarity">INSTANT OPEN</div>
+          <div class="s-preview" style="background:#3d1c05; font-size:26px;">${c.icon}</div>
+          <div class="s-name">${c.name}</div>
+          <div style="font-size:9px; color:#ffe8a3; margin:4px 0;">${c.desc}</div>
+          <button class="btn-buy" onclick="playClick(); buyShopChest('${c.type}', ${c.price})">💎 ${c.price}</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
   }
+
   function equipStriker(id) { state.equippedStriker = id; renderShop(); showToast('Striker Equipped!'); }
-  function buyStriker(id) {
-    const s = state.strikers.find(x => x.id === id);
-    if (state.coins >= s.price) {
-      state.coins -= s.price; s.owned = true; state.equippedStriker = id;
-      updateUI(); renderShop(); playWinFanfare(); showToast(`Unlocked ${s.name}! 🎉`);
-    } else showToast('Not enough coins! Win matches to earn.');
-  }
   function upgradeStriker(id) {
     const s = state.strikers.find(x => x.id === id);
     if (state.coins >= s.upgCost) {
@@ -1741,11 +2234,14 @@
         if (playerWon) {
           state.coins += 2000;
           state.level++;
+          const wonChest = awardMatchChest();
           updateUI();
           playWinFanfare();
           document.getElementById('res-icon').innerText = '🏆';
           document.getElementById('res-title').innerText = 'VICTORY!';
-          document.getElementById('res-sub').innerText = 'You won +2,000 Coins!';
+          document.getElementById('res-sub').innerText = wonChest
+            ? `Won +2,000 Coins & ${wonChest}!`
+            : 'Won +2,000 Coins! (Chest Slots Full)';
         } else {
           document.getElementById('res-icon').innerText = '😔';
           document.getElementById('res-title').innerText = 'DEFEAT';
@@ -1766,7 +2262,6 @@
   function drawBoard() {
     ctx.clearRect(0, 0, W, H);
 
-    // Outer Wooden Frame
     const frameGrad = ctx.createLinearGradient(0, 0, W, H);
     frameGrad.addColorStop(0, '#7c3f18');
     frameGrad.addColorStop(0.5, '#59290c');
@@ -1774,14 +2269,12 @@
     ctx.fillStyle = frameGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Gold Corner Brackets
     ctx.fillStyle = '#e0a938';
     ctx.fillRect(0, 0, 52, 52);
     ctx.fillRect(W - 52, 0, 52, 52);
     ctx.fillRect(0, H - 52, 52, 52);
     ctx.fillRect(W - 52, H - 52, 52, 52);
 
-    // Inner Teak Wood Surface
     const woodGrad = ctx.createRadialGradient(200, 200, 20, 200, 200, 250);
     woodGrad.addColorStop(0, '#f3cfa0');
     woodGrad.addColorStop(1, '#d49d62');
@@ -1790,14 +2283,12 @@
     ctx.roundRect(PAD, PAD, W - PAD * 2, H - PAD * 2, 12);
     ctx.fill();
 
-    // Subtle Wood Grain
     ctx.strokeStyle = 'rgba(139, 78, 28, 0.08)';
     ctx.lineWidth = 1;
     for (let y = PAD + 8; y < H - PAD; y += 9) {
       ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(W - PAD, y); ctx.stroke();
     }
 
-    // Center Mandala
     ctx.strokeStyle = '#7a3e16';
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(200, 200, 52, 0, Math.PI * 2); ctx.stroke();
@@ -1814,7 +2305,6 @@
     ctx.textAlign = 'center';
     ctx.fillText('VK CARROM', 200, 205);
 
-    // Baselines
     const drawBaseline = (x1, y1, x2, y2) => {
       ctx.strokeStyle = '#6e3410';
       ctx.lineWidth = 1.5;
@@ -1832,14 +2322,12 @@
     drawBaseline(68, 76, 68, 324);
     drawBaseline(332, 76, 332, 324);
 
-    // Diagonal Arrows
     ctx.strokeStyle = '#6e3410';
     ctx.lineWidth = 1.2;
     [ [74, 74, 135, 135], [326, 74, 265, 135], [74, 326, 135, 265], [326, 326, 265, 265] ].forEach(([x1,y1,x2,y2]) => {
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     });
 
-    // 4 Corner Pockets
     pockets.forEach(pk => {
       ctx.fillStyle = '#140902';
       ctx.beginPath(); ctx.arc(pk.x, pk.y, POCKET_R, 0, Math.PI * 2); ctx.fill();
@@ -1848,7 +2336,6 @@
       ctx.stroke();
     });
 
-    // Draw Pucks
     pucks.forEach(p => {
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.45)';
@@ -1870,7 +2357,6 @@
       ctx.restore();
     });
 
-    // Clean Carrom Disc Pool Aim Guideline
     if (isAiming) {
       const dx = dragStart.x - dragCurr.x;
       const dy = dragStart.y - dragCurr.y;
@@ -1880,14 +2366,12 @@
       const aimLen = 65 + eq.aim * 14;
 
       ctx.save();
-      // Power ring around striker
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(striker.x, striker.y, Math.min(pull, 60), 0, Math.PI * 2);
       ctx.stroke();
 
-      // Single crisp dotted aim line
       if (pull > 12) {
         ctx.setLineDash([5, 6]);
         ctx.strokeStyle = '#ffffff';
@@ -1900,7 +2384,6 @@
       ctx.restore();
     }
 
-    // Draw Equipped Striker
     const eq = state.strikers.find(s => s.id === state.equippedStriker);
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.6)';
@@ -1917,7 +2400,7 @@
     ctx.restore();
   }
 
-  /* ================= 2. LUCKY SHOT MINI-GAME ENGINE (NO AIM GUIDE, NO AUTOPLAY) ================= */
+  /* ================= 2. LUCKY SHOT MINI-GAME ENGINE ================= */
   const luckyCanvas = document.getElementById('luckyCanvas');
   const lCtx = luckyCanvas.getContext('2d');
   const luckySlider = document.getElementById('lucky-slider');
@@ -1930,7 +2413,7 @@
   let luckyDragStart = null, luckyDragCurr = null;
 
   function openLuckyShot() {
-    if (state.luckyShots <= 0) state.luckyShots = 3; // Refill demo shots
+    if (state.luckyShots <= 0) state.luckyShots = 3;
     resetLuckyBoard();
     switchScreen('lucky-screen');
   }
@@ -1973,7 +2456,6 @@
       if (hit) playWallThud(0.4);
     });
 
-    // Collision between striker and Gold Puck
     const dx = goldPuck.x - luckyStriker.x;
     const dy = goldPuck.y - luckyStriker.y;
     const dist = Math.hypot(dx, dy);
@@ -2027,7 +2509,6 @@
   function drawLuckyBoard() {
     lCtx.clearRect(0, 0, W, H);
 
-    // Purple & Gold Lucky Frame
     const fGrad = lCtx.createLinearGradient(0, 0, W, H);
     fGrad.addColorStop(0, '#5a189a');
     fGrad.addColorStop(1, '#240046');
@@ -2040,7 +2521,6 @@
     lCtx.fillRect(0, H - 50, 50, 50);
     lCtx.fillRect(W - 50, H - 50, 50, 50);
 
-    // Royal Purple Inner Surface
     const bGrad = lCtx.createRadialGradient(200, 200, 20, 200, 200, 250);
     bGrad.addColorStop(0, '#7b2cbf');
     bGrad.addColorStop(1, '#3c096c');
@@ -2049,28 +2529,23 @@
     lCtx.roundRect(PAD, PAD, W - PAD * 2, H - PAD * 2, 12);
     lCtx.fill();
 
-    // Baseline
     lCtx.strokeStyle = 'rgba(255, 209, 102, 0.45)';
     lCtx.lineWidth = 2;
     lCtx.beginPath(); lCtx.moveTo(76, 332); lCtx.lineTo(324, 332); lCtx.stroke();
 
-    // 3-Ring Bullseye Target (Green -> Red -> Gold)
-    // Outer Green Ring (100 Gems)
+    // 3-Ring Bullseye Target
     lCtx.fillStyle = 'rgba(46, 196, 182, 0.35)';
     lCtx.beginPath(); lCtx.arc(luckyTarget.x, luckyTarget.y, luckyTarget.rOuter, 0, Math.PI * 2); lCtx.fill();
     lCtx.strokeStyle = '#2ec4b6'; lCtx.lineWidth = 2.5; lCtx.stroke();
 
-    // Middle Red Ring (800 Gems)
     lCtx.fillStyle = 'rgba(239, 35, 60, 0.48)';
     lCtx.beginPath(); lCtx.arc(luckyTarget.x, luckyTarget.y, luckyTarget.rMid, 0, Math.PI * 2); lCtx.fill();
     lCtx.strokeStyle = '#ff4d6d'; lCtx.lineWidth = 2.5; lCtx.stroke();
 
-    // Center Gold Bullseye (2500 Gems)
     lCtx.fillStyle = 'rgba(255, 209, 102, 0.85)';
     lCtx.beginPath(); lCtx.arc(luckyTarget.x, luckyTarget.y, luckyTarget.rCenter, 0, Math.PI * 2); lCtx.fill();
     lCtx.strokeStyle = '#ffffff'; lCtx.lineWidth = 2; lCtx.stroke();
 
-    // Gold Puck
     lCtx.save();
     lCtx.shadowColor = 'rgba(255, 209, 102, 0.8)';
     lCtx.shadowBlur = 10;
@@ -2082,7 +2557,6 @@
     lCtx.strokeStyle = '#fff'; lCtx.lineWidth = 1.5; lCtx.stroke();
     lCtx.restore();
 
-    // Power Circle ONLY (No Aim Guideline in Lucky Shot!)
     if (luckyAiming) {
       const pull = Math.hypot(luckyDragStart.x - luckyDragCurr.x, luckyDragStart.y - luckyDragCurr.y);
       lCtx.strokeStyle = 'rgba(255, 209, 102, 0.65)';
@@ -2092,7 +2566,6 @@
       lCtx.stroke();
     }
 
-    // Draw Striker
     const eq = state.strikers.find(s => s.id === state.equippedStriker);
     lCtx.save();
     lCtx.fillStyle = eq.color;
@@ -2103,7 +2576,7 @@
     lCtx.restore();
   }
 
-  /* ================= MAIN ANIMATION LOOP ================= */
+  /* ================= MAIN LOOP ================= */
   function loop() {
     if (document.getElementById('game-screen').classList.contains('active')) {
       stepPhysics();
