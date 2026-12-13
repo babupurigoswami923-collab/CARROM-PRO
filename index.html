@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VK Carrom Pro - Made by Vicky</title>
+<title>VK Carrom - Made by Vicky</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap');
 
@@ -212,13 +212,13 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #2ec4b6;
-    color: #000;
+    background: #6c757d;
+    color: #fff;
     font-weight: 900;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 13px;
+    font-size: 12px;
     cursor: pointer;
   }
 
@@ -276,6 +276,7 @@
     box-shadow: 0 5px 0 #4a2507, 0 8px 15px rgba(0,0,0,0.5);
     cursor: pointer;
     transition: transform 0.1s;
+    color: #fff;
   }
   .wood-btn:active {
     transform: translateY(3px);
@@ -362,7 +363,7 @@
   }
   .nav-item span.n-ico { font-size: 18px; margin-bottom: 2px; }
 
-  /* ================= GAMEPLAY SCREEN ================= */
+  /* ================= GAMEPLAY SCREEN (CARROM DISC POOL) ================= */
   #game-screen {
     background: radial-gradient(circle at center, #0e5a63 0%, #063138 75%, #031c21 100%);
     padding: 10px;
@@ -378,7 +379,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 110px;
+    width: 112px;
   }
   .player-hud.right { align-items: flex-end; }
   .hud-top {
@@ -421,7 +422,7 @@
   .hud-name {
     font-size: 13px;
     font-weight: 700;
-    max-width: 60px;
+    max-width: 62px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -484,40 +485,14 @@
     margin-top: 2px;
   }
 
-  /* MOD CONTROL BAR */
-  .mod-bar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 2px 0;
-  }
   .turn-banner {
     text-align: center;
     font-size: 16px;
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     color: #ffd166;
     text-shadow: 0 0 12px rgba(255, 209, 102, 0.8);
-  }
-  .mod-pill {
-    background: rgba(0, 0, 0, 0.65);
-    border: 1.5px solid #ffd166;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    transition: all 0.15s;
-  }
-  .mod-pill.active {
-    background: linear-gradient(90deg, #ff0055, #ff7b00);
-    border-color: #fff;
-    box-shadow: 0 0 12px rgba(255, 0, 85, 0.8);
+    margin: 2px 0;
   }
 
   /* CANVAS WRAPPER */
@@ -529,7 +504,7 @@
     align-items: center;
     position: relative;
   }
-  canvas#carromCanvas {
+  canvas#carromCanvas, canvas#luckyCanvas {
     width: 100%;
     height: 100%;
     border-radius: 22px;
@@ -588,6 +563,70 @@
     font-size: 20px;
     color: #3d1c02;
     cursor: pointer;
+  }
+
+  /* ================= LUCKY SHOT SCREEN ================= */
+  #lucky-screen {
+    background: radial-gradient(circle at top, #1b2856 0%, #0a1026 75%, #050814 100%);
+    padding: 12px;
+    justify-content: space-between;
+  }
+  .lucky-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lucky-title-wrap {
+    text-align: center;
+  }
+  .lucky-title {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #ffffff 0%, #ffd166 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  .lucky-sub {
+    font-size: 11px;
+    color: #e0fbfc;
+    font-weight: 600;
+  }
+  .prize-legend {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 4px 0;
+  }
+  .ring-pill {
+    background: rgba(0,0,0,0.55);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot-ind {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .lucky-banner-bottom {
+    background: linear-gradient(90deg, #5a189a, #9d4edd, #5a189a);
+    border: 1.5px solid #ffd166;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.5);
   }
 
   /* ================= EQUIPMENT / SHOP SCREEN ================= */
@@ -752,10 +791,10 @@
     top: 66px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(0,0,0,0.9);
+    background: rgba(0,0,0,0.92);
     border: 1.5px solid #ffd166;
     color: #ffd166;
-    padding: 5px 14px;
+    padding: 6px 14px;
     border-radius: 20px;
     font-size: 11px;
     font-weight: 800;
@@ -788,14 +827,14 @@
     <div class="top-header">
       <div class="profile-cluster">
         <div class="level-shield" id="user-level">1</div>
-        <div class="avatar-box" onclick="openModal('profile-modal')">
+        <div class="avatar-box" onclick="playClick(); openModal('profile-modal')">
           <div class="avatar-inner" id="home-avatar">🦁</div>
           <div class="vip-tag">VIP</div>
         </div>
         <div class="user-meta">
           <div class="name-row">
             <span id="home-username">Vicky</span>
-            <button class="edit-btn" onclick="openModal('profile-modal')">✏️</button>
+            <button class="edit-btn" onclick="playClick(); openModal('profile-modal')">✏️</button>
           </div>
           <div class="uid">ID VK948154</div>
         </div>
@@ -804,27 +843,27 @@
       <div class="currency-stack">
         <div class="pill-currency">
           <span>🪙 <span id="coin-display">2000</span></span>
-          <div class="plus-circle" onclick="addFreeCoins()">+</div>
+          <div class="plus-circle" onclick="playClick(); showToast('Win matches or chests to earn Coins!')">+</div>
         </div>
         <div class="pill-currency">
           <span>💎 <span id="gem-display">50</span></span>
-          <div class="plus-circle" onclick="addFreeGems()">+</div>
+          <div class="plus-circle" onclick="playClick(); showToast('Play Lucky Shot to win Gems!')">+</div>
         </div>
       </div>
     </div>
 
     <div class="quick-row">
-      <div class="q-card red" onclick="claimDailyReward()">
+      <div class="q-card red" onclick="playClick(); claimDailyReward()">
         <div class="icon">🎁</div>
         <div class="title">Free Rewards</div>
         <div class="sub">Collect Now!</div>
       </div>
-      <div class="q-card gold" onclick="playLuckyShot()">
+      <div class="q-card gold" onclick="playClick(); openLuckyShot()">
         <div class="icon">🎰</div>
         <div class="title">Lucky Shot</div>
-        <div class="sub">Play Now</div>
+        <div class="sub">Win Gems!</div>
       </div>
-      <div class="q-card red" onclick="showToast('Rank #12 in Rajasthan! 🏆')">
+      <div class="q-card red" onclick="playClick(); showToast('Rank #12 in Rajasthan! 🏆')">
         <div class="icon">🏆</div>
         <div class="title">Leaderboards</div>
         <div class="sub">Rankings</div>
@@ -839,37 +878,37 @@
     </div>
 
     <div class="mode-list">
-      <div class="wood-btn" onclick="startMatch('Disc Pool', 'CPU')">
+      <div class="wood-btn" onclick="playClick(); startMatch('Disc Pool', 'CPU')">
         <span>PLAY DISC POOL</span>
         <div class="mode-icon">⚪⚫</div>
       </div>
-      <div class="wood-btn" onclick="startMatch('Classic Carrom', 'CPU')">
+      <div class="wood-btn" onclick="playClick(); startMatch('Classic Carrom', 'CPU')">
         <span>PLAY CARROM</span>
         <div class="mode-icon">🔴</div>
       </div>
-      <div class="wood-btn" onclick="startMatch('Freestyle', 'CPU')">
+      <div class="wood-btn" onclick="playClick(); startMatch('Freestyle', 'CPU')">
         <span>PLAY FREESTYLE</span>
         <div class="mode-icon">🎯</div>
       </div>
     </div>
 
     <div class="mini-modes">
-      <div class="mini-card" onclick="showToast('Ludo Mode Coming in v2.0! 🎲')">
+      <div class="mini-card" onclick="playClick(); showToast('Ludo Mode Coming Soon! 🎲')">
         <div class="m-ico">🎲</div>
         <div class="m-lbl">LUDO</div>
       </div>
-      <div class="mini-card" onclick="showToast('Snakes & Ladders Coming Soon! 🐍')">
+      <div class="mini-card" onclick="playClick(); showToast('Snakes & Ladders Coming Soon! 🐍')">
         <div class="m-ico">🐍</div>
         <div class="m-lbl">SNAKES & LADDERS</div>
       </div>
-      <div class="mini-card" onclick="startMatch('Classic Carrom', '2P')">
+      <div class="mini-card" onclick="playClick(); startMatch('Disc Pool', '2P')">
         <div class="m-ico">👥</div>
         <div class="m-lbl">PASS & PLAY (2P)</div>
       </div>
     </div>
 
     <div class="chest-row">
-      <div class="chest-slot ready" onclick="openChest(this)">
+      <div class="chest-slot ready" id="daily-chest" onclick="playClick(); openChest(this)">
         <div style="font-size:18px;">🧰</div>
         <div>Tap to Open</div>
       </div>
@@ -884,31 +923,31 @@
     </div>
 
     <div class="bottom-nav">
-      <div class="nav-item active" onclick="switchScreen('home-screen')">
+      <div class="nav-item active" onclick="playClick(); switchScreen('home-screen')">
         <span class="n-ico">🏠</span>Home
       </div>
-      <div class="nav-item" onclick="openShop()">
+      <div class="nav-item" onclick="playClick(); openShop()">
         <span class="n-ico">🎒</span>Equipment
       </div>
-      <div class="nav-item" onclick="openModal('settings-modal')">
+      <div class="nav-item" onclick="playClick(); openModal('settings-modal')">
         <span class="n-ico">⚙️</span>Settings
       </div>
-      <div class="nav-item" onclick="showToast('Invite Friends ID: VK948154')">
+      <div class="nav-item" onclick="playClick(); showToast('Invite Friends ID: VK948154')">
         <span class="n-ico">👥</span>Friends
       </div>
-      <div class="nav-item" onclick="showToast('Progress Saved Locally!')">
+      <div class="nav-item" onclick="playClick(); showToast('Progress Saved on Device!')">
         <span class="n-ico">🚪</span>Logout
       </div>
     </div>
   </div>
 
-  <!-- 3. GAMEPLAY SCREEN -->
+  <!-- 3. GAMEPLAY SCREEN (CARROM DISC POOL) -->
   <div id="game-screen" class="screen">
     <div class="match-header">
       <div class="player-hud">
         <div class="hud-top">
           <div class="hud-avatar active-turn" id="p1-hud-av">
-            <span class="hud-lvl">1</span>
+            <span class="hud-lvl" id="p1-hud-lvl">1</span>
             <span id="p1-av-ico">🦁</span>
           </div>
           <div>
@@ -924,7 +963,7 @@
 
       <div class="pot-box">
         <div class="pot-coins">🪙 20,000</div>
-        <div class="pot-brand">VK CARROM PRO</div>
+        <div class="pot-brand">VK CARROM</div>
       </div>
 
       <div class="player-hud right">
@@ -945,11 +984,7 @@
       </div>
     </div>
 
-    <div class="mod-bar">
-      <button id="btn-pro-aim" class="mod-pill active" onclick="toggleProAim()">🎯 PRO AIM: ON</button>
-      <div class="turn-banner" id="turn-banner">YOUR TURN</div>
-      <button id="btn-pro-auto" class="mod-pill" onclick="toggleProAuto()">🤖 AUTO: OFF</button>
-    </div>
+    <div class="turn-banner" id="turn-banner">YOUR TURN</div>
 
     <div class="board-wrap">
       <canvas id="carromCanvas" width="400" height="400"></canvas>
@@ -961,13 +996,47 @@
     </div>
 
     <div class="game-footer">
-      <div class="circle-gold-btn" onclick="sendQuickChat()">💬</div>
-      <div style="font-size:11px; color:#a8e6cf; font-weight:700;" id="mode-tag">CLASSIC CARROM</div>
-      <div class="circle-gold-btn" onclick="openModal('pause-modal')">☰</div>
+      <div class="circle-gold-btn" onclick="playClick(); sendQuickChat()">💬</div>
+      <div style="font-size:11px; color:#a8e6cf; font-weight:700;" id="mode-tag">DISC POOL</div>
+      <div class="circle-gold-btn" onclick="playClick(); openModal('pause-modal')">☰</div>
     </div>
   </div>
 
-  <!-- 4. EQUIPMENT / SHOP SCREEN -->
+  <!-- 4. LUCKY SHOT MINI-GAME SCREEN -->
+  <div id="lucky-screen" class="screen">
+    <div class="lucky-header">
+      <button class="edit-btn" style="font-size:13px; padding:6px 12px; font-weight:800;" onclick="playClick(); switchScreen('home-screen')">← Back</button>
+      <div class="pill-currency">
+        <span>💎 <span id="lucky-gems">50</span></span>
+      </div>
+    </div>
+
+    <div class="lucky-title-wrap">
+      <div class="lucky-title">LUCKY SHOT</div>
+      <div class="lucky-sub">Land the Gold Puck on the target!</div>
+    </div>
+
+    <div class="prize-legend">
+      <div class="ring-pill"><span class="dot-ind" style="background:#ffd166;"></span> 💎 2500</div>
+      <div class="ring-pill"><span class="dot-ind" style="background:#ef233c;"></span> 💎 800</div>
+      <div class="ring-pill"><span class="dot-ind" style="background:#2ec4b6;"></span> 💎 100</div>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="luckyCanvas" width="400" height="400"></canvas>
+    </div>
+
+    <div class="slider-section">
+      <div class="slider-label">Adjust Striker & Drag to Shoot Gold Puck</div>
+      <input type="range" min="76" max="324" value="200" class="custom-slider" id="lucky-slider">
+    </div>
+
+    <div class="lucky-banner-bottom">
+      💎 LUCKY SHOTS WIN LOTS OF GEMS • <span id="lucky-shots-left">3</span> FREE SHOTS
+    </div>
+  </div>
+
+  <!-- 5. EQUIPMENT / SHOP SCREEN -->
   <div id="shop-screen" class="screen">
     <div class="shop-header">
       <h2>🎒 Equipment</h2>
@@ -982,18 +1051,18 @@
         <div style="font-size:12px; font-weight:800; color:#ffd166;">Collection Power</div>
         <div style="font-size:10px; color:#d4a373;">Upgrade strikers to boost Force & Aim!</div>
       </div>
-      <button class="edit-btn" style="font-size:12px; padding:4px 8px;" onclick="openModal('info-modal')">ℹ️ Info</button>
+      <button class="edit-btn" style="font-size:12px; padding:4px 8px;" onclick="playClick(); openModal('info-modal')">ℹ️ Info</button>
     </div>
 
     <div class="tabs-row">
       <button class="tab-btn active">Strikers</button>
-      <button class="tab-btn" onclick="showToast('Classic Wood & Royal Pucks Equipped')">Pucks</button>
-      <button class="tab-btn" onclick="showToast('Teak Wood Pro Board Active')">Boards</button>
+      <button class="tab-btn" onclick="playClick(); showToast('Classic Disc Pool Pucks Active')">Pucks</button>
+      <button class="tab-btn" onclick="playClick(); showToast('Teak Wood Pro Board Active')">Boards</button>
     </div>
 
     <div class="striker-grid" id="striker-grid"></div>
 
-    <button class="wood-btn" style="margin-top:auto; justify-content:center;" onclick="switchScreen('home-screen')">
+    <button class="wood-btn" style="margin-top:auto; justify-content:center;" onclick="playClick(); switchScreen('home-screen')">
       <span>← BACK TO HOME</span>
     </button>
   </div>
@@ -1004,16 +1073,16 @@
       <h3>Edit Profile</h3>
       <input type="text" id="name-input" value="Vicky" maxlength="12" style="width:100%; padding:10px; border-radius:10px; border:1px solid #ffd166; background:#1c0b03; color:#fff; font-weight:700; text-align:center;">
       <div class="avatar-picker" id="avatar-picker">
-        <div class="av-opt selected" onclick="selectAvatar(this, '🦁')">🦁</div>
-        <div class="av-opt" onclick="selectAvatar(this, '🐯')">🐯</div>
-        <div class="av-opt" onclick="selectAvatar(this, '🦊')">🦊</div>
-        <div class="av-opt" onclick="selectAvatar(this, '🐼')">🐼</div>
-        <div class="av-opt" onclick="selectAvatar(this, '🐵')">🐵</div>
-        <div class="av-opt" onclick="selectAvatar(this, '🦄')">🦄</div>
-        <div class="av-opt" onclick="selectAvatar(this, '👑')">👑</div>
-        <div class="av-opt" onclick="selectAvatar(this, '🔥')">🔥</div>
+        <div class="av-opt selected" onclick="playClick(); selectAvatar(this, '🦁')">🦁</div>
+        <div class="av-opt" onclick="playClick(); selectAvatar(this, '🐯')">🐯</div>
+        <div class="av-opt" onclick="playClick(); selectAvatar(this, '🦊')">🦊</div>
+        <div class="av-opt" onclick="playClick(); selectAvatar(this, '🐼')">🐼</div>
+        <div class="av-opt" onclick="playClick(); selectAvatar(this, '🐵')">🐵</div>
+        <div class="av-opt" onclick="playClick(); selectAvatar(this, '🦄')">🦄</div>
+        <div class="av-opt" onclick="playClick(); selectAvatar(this, '👑')">👑</div>
+        <div class="av-opt" onclick="playClick(); selectAvatar(this, '🔥')">🔥</div>
       </div>
-      <button class="wood-btn" style="width:100%; justify-content:center;" onclick="saveProfile()">
+      <button class="wood-btn" style="width:100%; justify-content:center;" onclick="playClick(); saveProfile()">
         <span>SAVE PROFILE</span>
       </button>
     </div>
@@ -1022,20 +1091,16 @@
   <!-- SETTINGS MODAL -->
   <div id="settings-modal" class="modal-overlay">
     <div class="modal-box">
-      <h3>⚙️ Mod & Game Settings</h3>
-      <div class="setting-row">
-        <span>Multi-Bounce Aim Guide</span>
-        <input type="checkbox" id="opt-aim" checked onchange="syncModToggles()">
-      </div>
-      <div class="setting-row">
-        <span>Smart Autoplay (3-4 Puck Combo)</span>
-        <input type="checkbox" id="opt-autoplay" onchange="syncModToggles()">
-      </div>
+      <h3>⚙️ Game Settings</h3>
       <div class="setting-row">
         <span>Sound Effects</span>
-        <input type="checkbox" id="opt-sound" checked>
+        <input type="checkbox" id="opt-sound" checked onchange="saveState()">
       </div>
-      <button class="wood-btn" style="width:100%; justify-content:center; margin-top:14px;" onclick="closeModals()">
+      <div class="setting-row">
+        <span>Vibration</span>
+        <input type="checkbox" id="opt-vib" checked onchange="saveState()">
+      </div>
+      <button class="wood-btn" style="width:100%; justify-content:center; margin-top:14px;" onclick="playClick(); closeModals()">
         <span>DONE</span>
       </button>
     </div>
@@ -1045,14 +1110,29 @@
   <div id="pause-modal" class="modal-overlay">
     <div class="modal-box">
       <h3>Match Menu</h3>
-      <button class="wood-btn" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="closeModals()">
+      <button class="wood-btn" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="playClick(); closeModals()">
         <span>RESUME MATCH</span>
       </button>
-      <button class="wood-btn" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="resetBoard(); closeModals();">
+      <button class="wood-btn" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="playClick(); resetBoard(); closeModals();">
         <span>RESTART BOARD</span>
       </button>
-      <button class="wood-btn" style="width:100%; justify-content:center; background:#8b1e1e;" onclick="closeModals(); switchScreen('home-screen');">
+      <button class="wood-btn" style="width:100%; justify-content:center; background:#8b1e1e;" onclick="playClick(); closeModals(); switchScreen('home-screen');">
         <span>EXIT TO HOME</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- WIN/LOSE MODAL -->
+  <div id="result-modal" class="modal-overlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:46px; margin-bottom:6px;" id="res-icon">🏆</div>
+      <h3 id="res-title">VICTORY!</h3>
+      <p style="font-size:13px; color:#ffe8a3; margin-bottom:14px;" id="res-sub">You won +2,000 Coins!</p>
+      <button class="wood-btn" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="playClick(); closeModals(); resetBoard();">
+        <span>PLAY AGAIN</span>
+      </button>
+      <button class="wood-btn" style="width:100%; justify-content:center; background:#5c2b12;" onclick="playClick(); closeModals(); switchScreen('home-screen');">
+        <span>HOME</span>
       </button>
     </div>
   </div>
@@ -1062,9 +1142,9 @@
     <div class="modal-box">
       <h3>Striker Info</h3>
       <p style="font-size:12px; margin-bottom:8px;"><b style="color:#ffd166;">Force:</b> The strength and speed of each shot.</p>
-      <p style="font-size:12px; margin-bottom:8px;"><b style="color:#ffd166;">Aim:</b> Prediction guideline length.</p>
-      <p style="font-size:12px; margin-bottom:14px;"><b style="color:#ffd166;">Pro Mod:</b> Shows multi-bounce Red/White/Yellow lines & calculates multi-puck pocket combos.</p>
-      <button class="wood-btn" style="width:100%; justify-content:center;" onclick="closeModals()">
+      <p style="font-size:12px; margin-bottom:8px;"><b style="color:#ffd166;">Aim:</b> The length of the aim guideline.</p>
+      <p style="font-size:12px; margin-bottom:14px;"><b style="color:#ffd166;">Upgrade:</b> Increases striker level, shot force, and aim length.</p>
+      <button class="wood-btn" style="width:100%; justify-content:center;" onclick="playClick(); closeModals()">
         <span>GOT IT</span>
       </button>
     </div>
@@ -1072,17 +1152,148 @@
 </div>
 
 <script>
-  /* ================= STATE & ECONOMY ================= */
-  let state = {
+  /* ================= CARROM DISC POOL SOUND ENGINE (WEB AUDIO API) ================= */
+  let audioCtx = null;
+  function initAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function soundEnabled() {
+    const el = document.getElementById('opt-sound');
+    return el ? el.checked : true;
+  }
+
+  function playClick() {
+    if (!soundEnabled()) return;
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(620, now);
+    osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.05);
+  }
+
+  // Crisp Carrom Disc Clack Sound
+  function playClack(intensity = 1) {
+    if (!soundEnabled()) return;
+    initAudio();
+    if (!audioCtx) return;
+    const vol = Math.min(0.65, Math.max(0.05, intensity * 0.45));
+    const now = audioCtx.currentTime;
+
+    // High resonant acrylic/wood click
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(1450 + Math.random() * 250, now);
+    osc.frequency.exponentialRampToValueAtTime(320, now + 0.038);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.042);
+
+    // Body knock harmonic
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(520, now);
+    osc2.frequency.exponentialRampToValueAtTime(140, now + 0.05);
+    gain2.gain.setValueAtTime(vol * 0.7, now);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.052);
+    osc2.connect(gain2); gain2.connect(audioCtx.destination);
+    osc2.start(now); osc2.stop(now + 0.055);
+  }
+
+  // Wooden Frame Bounce Sound
+  function playWallThud(intensity = 1) {
+    if (!soundEnabled()) return;
+    initAudio();
+    if (!audioCtx) return;
+    const vol = Math.min(0.45, Math.max(0.04, intensity * 0.32));
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(240, now);
+    osc.frequency.exponentialRampToValueAtTime(75, now + 0.065);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.068);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.07);
+  }
+
+  // Puck Drop into Pocket Sound
+  function playPocketSound() {
+    if (!soundEnabled()) return;
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.14);
+    gain.gain.setValueAtTime(0.45, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.16);
+
+    setTimeout(() => {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const o2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+      o2.type = 'triangle';
+      o2.frequency.setValueAtTime(780, t);
+      o2.frequency.exponentialRampToValueAtTime(1180, t + 0.12);
+      g2.gain.setValueAtTime(0.25, t);
+      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+      o2.connect(g2); g2.connect(audioCtx.destination);
+      o2.start(t); o2.stop(t + 0.14);
+    }, 75);
+  }
+
+  function playWinFanfare() {
+    if (!soundEnabled()) return;
+    initAudio();
+    if (!audioCtx) return;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      setTimeout(() => {
+        if (!audioCtx) return;
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.28, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + 0.26);
+      }, idx * 110);
+    });
+  }
+
+  /* ================= STATE & LOCAL STORAGE ================= */
+  const defaultState = {
     username: 'Vicky',
     avatar: '🦁',
+    level: 1,
     coins: 2000,
     gems: 50,
+    luckyShots: 3,
     equippedStriker: 'star',
-    gameMode: 'Classic Carrom',
+    gameMode: 'Disc Pool',
     opponentType: 'CPU',
-    proAim: true,
-    proAuto: false,
     strikers: [
       { id: 'blaze', name: 'Blaze', rarity: 'STANDARD', color: '#e63946', icon: '✳️', force: 4, aim: 4, level: 1, owned: true, price: 0, upgCost: 300 },
       { id: 'vision', name: 'Vision', rarity: 'RARE', color: '#f4a261', icon: '🎯', force: 5, aim: 6, level: 1, owned: false, price: 300, upgCost: 400 },
@@ -1095,6 +1306,11 @@
       { id: 'thunder', name: 'Thunder', rarity: 'EPIC', color: '#7209b7', icon: '⚡', force: 9, aim: 9, level: 1, owned: false, price: 2500, upgCost: 1200 }
     ]
   };
+
+  let state = JSON.parse(localStorage.getItem('vk_carrom_save')) || defaultState;
+  function saveState() {
+    localStorage.setItem('vk_carrom_save', JSON.stringify(state));
+  }
 
   /* ================= SPLASH LOADER ================= */
   let loadPct = 0;
@@ -1130,54 +1346,19 @@
     document.getElementById('gem-display').innerText = state.gems;
     document.getElementById('shop-coins').innerText = state.coins;
     document.getElementById('shop-gems').innerText = state.gems;
+    document.getElementById('lucky-gems').innerText = state.gems;
+    document.getElementById('lucky-shots-left').innerText = state.luckyShots;
     document.getElementById('home-username').innerText = state.username;
     document.getElementById('home-avatar').innerText = state.avatar;
+    document.getElementById('user-level').innerText = state.level;
+    document.getElementById('p1-hud-lvl').innerText = state.level;
     document.getElementById('p1-hud-name').innerText = state.username;
     document.getElementById('p1-av-ico').innerText = state.avatar;
+    saveState();
   }
 
-  /* ================= MOD TOGGLES ================= */
-  function toggleProAim() {
-    state.proAim = !state.proAim;
-    document.getElementById('opt-aim').checked = state.proAim;
-    updateModButtons();
-    showToast(state.proAim ? '🎯 Multi-Bounce Aim Guide ON' : 'Aim Guide OFF');
-  }
-
-  function toggleProAuto() {
-    state.proAuto = !state.proAuto;
-    document.getElementById('opt-autoplay').checked = state.proAuto;
-    updateModButtons();
-    if (state.proAuto) {
-      showToast('🤖 Smart Combo Autoplay ON!');
-      if (turn === 1 && !isMoving) {
-        runSmartAutoplay();
-      }
-    } else {
-      showToast('Autoplay OFF');
-    }
-  }
-
-  function syncModToggles() {
-    state.proAim = document.getElementById('opt-aim').checked;
-    state.proAuto = document.getElementById('opt-autoplay').checked;
-    updateModButtons();
-    if (state.proAuto && turn === 1 && !isMoving) {
-      runSmartAutoplay();
-    }
-  }
-
-  function updateModButtons() {
-    const aimBtn = document.getElementById('btn-pro-aim');
-    const autoBtn = document.getElementById('btn-pro-auto');
-    aimBtn.classList.toggle('active', state.proAim);
-    aimBtn.innerText = state.proAim ? '🎯 PRO AIM: ON' : '🎯 PRO AIM: OFF';
-    autoBtn.classList.toggle('active', state.proAuto);
-    autoBtn.innerText = state.proAuto ? '🤖 AUTO: ON' : '🤖 AUTO: OFF';
-  }
-
-  /* ================= PROFILE & ECONOMY ACTIONS ================= */
-  let tempAvatar = '🦁';
+  /* ================= PROFILE & REWARD ACTIONS ================= */
+  let tempAvatar = state.avatar;
   function selectAvatar(el, av) {
     document.querySelectorAll('.av-opt').forEach(a => a.classList.remove('selected'));
     el.classList.add('selected');
@@ -1189,17 +1370,18 @@
     state.avatar = tempAvatar;
     updateUI();
     closeModals();
-    showToast('Profile Updated! ✅');
+    showToast('Profile Saved! ✅');
   }
-  function addFreeCoins() { state.coins += 500; updateUI(); showToast('+500 Free Coins Added! 🪙'); }
-  function addFreeGems() { state.gems += 10; updateUI(); showToast('+10 Free Gems Added! 💎'); }
-  function claimDailyReward() { state.coins += 1000; updateUI(); showToast('Daily Reward: +1,000 Coins! 🎁'); }
-  function playLuckyShot() {
-    const prizes = [200, 500, 1000, 2500];
-    const win = prizes[Math.floor(Math.random() * prizes.length)];
-    state.coins += win;
+  function claimDailyReward() {
+    if (state.dailyClaimed) {
+      showToast('Daily Reward already collected today!');
+      return;
+    }
+    state.dailyClaimed = true;
+    state.coins += 500;
     updateUI();
-    showToast(`🎰 Lucky Shot Won +${win} Coins!`);
+    playWinFanfare();
+    showToast('Daily Reward: +500 Coins! 🎁');
   }
   function openChest(el) {
     if (!el.classList.contains('ready')) return;
@@ -1208,6 +1390,7 @@
     state.coins += 750;
     state.gems += 5;
     updateUI();
+    playWinFanfare();
     showToast('🧰 Chest Opened: +750 Coins & +5 Gems!');
   }
 
@@ -1230,10 +1413,10 @@
         <div class="stat-line"><span>Force</span><span>${'🟩'.repeat(Math.min(5, Math.ceil(s.force/2)))}</span></div>
         <div class="stat-line"><span>Aim</span><span>${'🟨'.repeat(Math.min(5, Math.ceil(s.aim/2)))}</span></div>
         ${s.owned ? `
-          <button class="btn-use ${isEq ? 'active' : ''}" onclick="equipStriker('${s.id}')">${isEq ? '✓ Using' : 'Use'}</button>
-          <button class="btn-upg" onclick="upgradeStriker('${s.id}')">⬆️ 🪙 ${s.upgCost}</button>
+          <button class="btn-use ${isEq ? 'active' : ''}" onclick="playClick(); equipStriker('${s.id}')">${isEq ? '✓ Using' : 'Use'}</button>
+          <button class="btn-upg" onclick="playClick(); upgradeStriker('${s.id}')">⬆️ 🪙 ${s.upgCost}</button>
         ` : `
-          <button class="btn-buy" onclick="buyStriker('${s.id}')">🪙 ${s.price}</button>
+          <button class="btn-buy" onclick="playClick(); buyStriker('${s.id}')">🪙 ${s.price}</button>
         `}
       `;
       grid.appendChild(card);
@@ -1244,26 +1427,26 @@
     const s = state.strikers.find(x => x.id === id);
     if (state.coins >= s.price) {
       state.coins -= s.price; s.owned = true; state.equippedStriker = id;
-      updateUI(); renderShop(); showToast(`Unlocked ${s.name}! 🎉`);
-    } else showToast('Not enough coins!');
+      updateUI(); renderShop(); playWinFanfare(); showToast(`Unlocked ${s.name}! 🎉`);
+    } else showToast('Not enough coins! Win matches to earn.');
   }
   function upgradeStriker(id) {
     const s = state.strikers.find(x => x.id === id);
     if (state.coins >= s.upgCost) {
       state.coins -= s.upgCost; s.level++;
       s.force = Math.min(10, s.force + 1); s.aim = Math.min(10, s.aim + 1); s.upgCost += 200;
-      updateUI(); renderShop(); showToast(`${s.name} Upgraded to Lv.${s.level}! ⚡`);
-    } else showToast('Not enough coins!');
+      updateUI(); renderShop(); playWinFanfare(); showToast(`${s.name} Upgraded to Lv.${s.level}! ⚡`);
+    } else showToast('Not enough coins to upgrade!');
   }
 
-  /* ================= CARROM PHYSICS & TRAJECTORY SIMULATOR ================= */
+  /* ================= 1. MAIN CARROM DISC POOL ENGINE ================= */
   const canvas = document.getElementById('carromCanvas');
   const ctx = canvas.getContext('2d');
   const slider = document.getElementById('striker-slider');
 
   const W = 400, H = 400;
   const PAD = 32;
-  const POCKET_R = 18;
+  const POCKET_R = 17.5;
   const PUCK_R = 10.5;
   const STRIKER_R = 14.5;
   const FRICTION = 0.985;
@@ -1283,7 +1466,6 @@
   let isAiming = false;
   let dragStart = null, dragCurr = null;
   let pocketedThisTurn = false;
-  let autoPreview = null; // Holds live aim lines during autoplay calculation
 
   function startMatch(mode, opp) {
     state.gameMode = mode;
@@ -1291,35 +1473,36 @@
     document.getElementById('mode-tag').innerText = mode.toUpperCase() + (opp === '2P' ? ' (2P)' : '');
     document.getElementById('p2-hud-name').innerText = opp === '2P' ? 'Player 2' : 'Jerry';
     switchScreen('game-screen');
-    updateModButtons();
     resetBoard();
   }
 
   function resetBoard() {
     p1Score = 0; p2Score = 0;
     turn = 1;
-    autoPreview = null;
     updateScoreHUD();
     pucks = [];
     const cx = 200, cy = 200;
-    // Red Queen
-    pucks.push({ x: cx, y: cy, vx: 0, vy: 0, r: PUCK_R, type: 'queen' });
-    // Inner 6
+
+    if (state.gameMode !== 'Disc Pool') {
+      pucks.push({ x: cx, y: cy, vx: 0, vy: 0, r: PUCK_R, type: 'queen' });
+    } else {
+      pucks.push({ x: cx, y: cy, vx: 0, vy: 0, r: PUCK_R, type: 'white' });
+    }
+
     for (let i = 0; i < 6; i++) {
       const ang = (i * Math.PI) / 3;
       pucks.push({
-        x: cx + Math.cos(ang) * (PUCK_R * 2.04),
-        y: cy + Math.sin(ang) * (PUCK_R * 2.04),
+        x: cx + Math.cos(ang) * (PUCK_R * 2.05),
+        y: cy + Math.sin(ang) * (PUCK_R * 2.05),
         vx: 0, vy: 0, r: PUCK_R,
         type: i % 2 === 0 ? 'white' : 'black'
       });
     }
-    // Outer 12
     for (let i = 0; i < 12; i++) {
       const ang = (i * Math.PI) / 6;
       pucks.push({
-        x: cx + Math.cos(ang) * (PUCK_R * 4.08),
-        y: cy + Math.sin(ang) * (PUCK_R * 4.08),
+        x: cx + Math.cos(ang) * (PUCK_R * 4.1),
+        y: cy + Math.sin(ang) * (PUCK_R * 4.1),
         vx: 0, vy: 0, r: PUCK_R,
         type: i % 2 === 0 ? 'black' : 'white'
       });
@@ -1330,15 +1513,14 @@
   function placeStrikerForTurn() {
     isMoving = false;
     pocketedThisTurn = false;
-    autoPreview = null;
     striker.vx = 0; striker.vy = 0;
     striker.x = 200;
     striker.y = turn === 1 ? 332 : 68;
     slider.value = 200;
-    slider.disabled = (turn === 2 && state.opponentType === 'CPU') || (turn === 1 && state.proAuto);
+    slider.disabled = (turn === 2 && state.opponentType === 'CPU');
 
     document.getElementById('turn-banner').innerText =
-      turn === 1 ? (state.proAuto ? '🤖 AUTOPLAY ACTIVE' : 'YOUR TURN') : (state.opponentType === '2P' ? 'PLAYER 2 TURN' : "JERRY'S TURN");
+      turn === 1 ? 'YOUR TURN' : (state.opponentType === '2P' ? 'PLAYER 2 TURN' : "JERRY'S TURN");
 
     document.getElementById('p1-hud-av').classList.toggle('active-turn', turn === 1);
     document.getElementById('p2-hud-av').classList.toggle('active-turn', turn === 2);
@@ -1346,20 +1528,16 @@
     document.getElementById('p2-dot').classList.toggle('on', turn === 2);
 
     if (turn === 2 && state.opponentType === 'CPU') {
-      setTimeout(cpuShoot, 850);
-    } else if (turn === 1 && state.proAuto) {
-      setTimeout(runSmartAutoplay, 450);
+      setTimeout(cpuShoot, 900);
     }
   }
 
   slider.addEventListener('input', () => {
-    if (!isMoving && !state.proAuto) {
-      striker.x = parseFloat(slider.value);
-    }
+    if (!isMoving) striker.x = parseFloat(slider.value);
   });
 
-  function getCanvasPos(e) {
-    const rect = canvas.getBoundingClientRect();
+  function getCanvasPos(cvs, e) {
+    const rect = cvs.getBoundingClientRect();
     const touch = e.touches ? e.touches[0] : e;
     return {
       x: (touch.clientX - rect.left) * (W / rect.width),
@@ -1367,225 +1545,78 @@
     };
   }
 
-  canvas.addEventListener('mousedown', startAim);
-  canvas.addEventListener('touchstart', startAim, { passive: false });
+  canvas.addEventListener('mousedown', e => startAim(e, false));
+  canvas.addEventListener('touchstart', e => startAim(e, false), { passive: false });
   window.addEventListener('mousemove', moveAim);
   window.addEventListener('touchmove', moveAim, { passive: false });
   window.addEventListener('mouseup', releaseAim);
   window.addEventListener('touchend', releaseAim);
 
-  function startAim(e) {
-    if (isMoving || state.proAuto) return;
-    if (turn === 2 && state.opponentType === 'CPU') return;
-    const pos = getCanvasPos(e);
-    if (Math.hypot(pos.x - striker.x, pos.y - striker.y) <= 44) {
-      isAiming = true;
-      dragStart = { x: striker.x, y: striker.y };
-      dragCurr = pos;
+  function startAim(e, isLucky) {
+    initAudio();
+    if (!isLucky) {
+      if (isMoving) return;
+      if (turn === 2 && state.opponentType === 'CPU') return;
+      const pos = getCanvasPos(canvas, e);
+      if (Math.hypot(pos.x - striker.x, pos.y - striker.y) <= 44) {
+        isAiming = true;
+        dragStart = { x: striker.x, y: striker.y };
+        dragCurr = pos;
+      }
+    } else {
+      if (luckyMoving || state.luckyShots <= 0) return;
+      const pos = getCanvasPos(luckyCanvas, e);
+      if (Math.hypot(pos.x - luckyStriker.x, pos.y - luckyStriker.y) <= 44) {
+        luckyAiming = true;
+        luckyDragStart = { x: luckyStriker.x, y: luckyStriker.y };
+        luckyDragCurr = pos;
+      }
     }
   }
 
   function moveAim(e) {
-    if (!isAiming) return;
-    e.preventDefault();
-    dragCurr = getCanvasPos(e);
+    if (isAiming) {
+      e.preventDefault();
+      dragCurr = getCanvasPos(canvas, e);
+    }
+    if (luckyAiming) {
+      e.preventDefault();
+      luckyDragCurr = getCanvasPos(luckyCanvas, e);
+    }
   }
 
   function releaseAim() {
-    if (!isAiming) return;
-    isAiming = false;
-    const dx = dragStart.x - dragCurr.x;
-    const dy = dragStart.y - dragCurr.y;
-    const pull = Math.hypot(dx, dy);
-    if (pull > 12) {
-      const eq = state.strikers.find(s => s.id === state.equippedStriker);
-      const maxSpeed = 18 + eq.force * 1.1;
-      const power = Math.min(pull * 0.24, maxSpeed);
-      const ang = Math.atan2(dy, dx);
-      striker.vx = Math.cos(ang) * power;
-      striker.vy = Math.sin(ang) * power;
-      isMoving = true;
-    }
-  }
-
-  /* ================= FULL PHYSICS SIMULATOR (FOR PREDICTION & ZERO-TUKKA AUTOPLAY) ================= */
-  function simulateShot(sx, sy, vx, vy, maxSteps = 160) {
-    const simStriker = { x: sx, y: sy, vx: vx, vy: vy, r: STRIKER_R };
-    const simPucks = pucks.map((p, idx) => ({
-      idx, x: p.x, y: p.y, vx: 0, vy: 0, r: p.r, type: p.type,
-      path: [{ x: p.x, y: p.y }],
-      pocketed: false,
-      pocketPos: null
-    }));
-
-    const strikerPath = [{ x: sx, y: sy }];
-    let strikerPocketed = false;
-    let pocketedCount = 0;
-    let queenPocketed = false;
-
-    for (let step = 0; step < maxSteps; step++) {
-      let moving = false;
-      const all = [simStriker, ...simPucks.filter(p => !p.pocketed)];
-
-      for (let b of all) {
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vx *= FRICTION;
-        b.vy *= FRICTION;
-        if (Math.abs(b.vx) < 0.08) b.vx = 0;
-        if (Math.abs(b.vy) < 0.08) b.vy = 0;
-        if (b.vx !== 0 || b.vy !== 0) moving = true;
-
-        let bounced = false;
-        if (b.x - b.r < PAD) { b.x = PAD + b.r; b.vx *= -0.82; bounced = true; }
-        if (b.x + b.r > W - PAD) { b.x = W - PAD - b.r; b.vx *= -0.82; bounced = true; }
-        if (b.y - b.r < PAD) { b.y = PAD + b.r; b.vy *= -0.82; bounced = true; }
-        if (b.y + b.r > H - PAD) { b.y = H - PAD - b.r; b.vy *= -0.82; bounced = true; }
-
-        if (bounced) {
-          if (b === simStriker) strikerPath.push({ x: b.x, y: b.y });
-          else b.path.push({ x: b.x, y: b.y });
-        }
-      }
-
-      // Collisions
-      for (let i = 0; i < all.length; i++) {
-        for (let j = i + 1; j < all.length; j++) {
-          const a = all[i], b = all[j];
-          const dx = b.x - a.x, dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy);
-          const minD = a.r + b.r;
-          if (dist < minD && dist > 0) {
-            const nx = dx / dist, ny = dy / dist;
-            const ov = minD - dist;
-            a.x -= nx * ov * 0.5; a.y -= ny * ov * 0.5;
-            b.x += nx * ov * 0.5; b.y += ny * ov * 0.5;
-
-            const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
-            const dot = dvx * nx + dvy * ny;
-            if (dot < 0) {
-              const imp = dot * 0.92;
-              a.vx += imp * nx; a.vy += imp * ny;
-              b.vx -= imp * nx; b.vy -= imp * ny;
-
-              if (a === simStriker) strikerPath.push({ x: a.x, y: a.y });
-              else a.path.push({ x: a.x, y: a.y });
-              if (b === simStriker) strikerPath.push({ x: b.x, y: b.y });
-              else b.path.push({ x: b.x, y: b.y });
-            }
-          }
-        }
-      }
-
-      // Check Pockets
-      for (let p of simPucks) {
-        if (p.pocketed) continue;
-        for (let pk of pockets) {
-          if (Math.hypot(p.x - pk.x, p.y - pk.y) < POCKET_R) {
-            p.pocketed = true;
-            p.pocketPos = { x: pk.x, y: pk.y };
-            p.path.push({ x: pk.x, y: pk.y });
-            pocketedCount++;
-            if (p.type === 'queen') queenPocketed = true;
-            break;
-          }
-        }
-      }
-
-      for (let pk of pockets) {
-        if (Math.hypot(simStriker.x - pk.x, simStriker.y - pk.y) < POCKET_R) {
-          strikerPocketed = true;
-        }
-      }
-
-      if (!moving) break;
-    }
-
-    strikerPath.push({ x: simStriker.x, y: simStriker.y });
-    simPucks.forEach(p => {
-      if (!p.pocketed && p.path.length > 1) {
-        p.path.push({ x: p.x, y: p.y });
-      }
-    });
-
-    return {
-      strikerPath,
-      strikerEnd: { x: simStriker.x, y: simStriker.y },
-      simPucks,
-      pocketedCount,
-      queenPocketed,
-      strikerPocketed
-    };
-  }
-
-  /* ================= SMART COMBO AUTOPLAY (FINDS 3-4 PUCK SHOTS) ================= */
-  function runSmartAutoplay() {
-    if (isMoving || !state.proAuto || turn !== 1) return;
-
-    let bestShot = null;
-    let bestScore = -9999;
-
-    const baselinePositions = [];
-    for (let x = 72; x <= 328; x += 16) baselinePositions.push(x);
-
-    const isBreak = pucks.length >= 17;
-    const speeds = isBreak ? [26, 23] : [22, 18, 14];
-
-    // 1. Direct & Bank angle sweep across baseline
-    for (let bx of baselinePositions) {
-      // Aim directly toward every puck + slight left/right cut angles
-      const candidateAngles = [];
-      pucks.forEach(p => {
-        const baseAng = Math.atan2(p.y - 332, p.x - bx);
-        candidateAngles.push(baseAng, baseAng - 0.06, baseAng + 0.06, baseAng - 0.13, baseAng + 0.13);
-      });
-      // Add fan angles for multi-puck break & rebounds
-      for (let a = -2.85; a <= -0.28; a += 0.14) candidateAngles.push(a);
-
-      for (let ang of candidateAngles) {
-        for (let spd of speeds) {
-          const vx = Math.cos(ang) * spd;
-          const vy = Math.sin(ang) * spd;
-          const res = simulateShot(bx, 332, vx, vy, 175);
-
-          if (res.strikerPocketed) continue; // Zero foul!
-
-          let score = res.pocketedCount * 120 + (res.queenPocketed ? 60 : 0);
-          // Bonus for moving pucks closer to pockets
-          res.simPucks.forEach(sp => {
-            if (!sp.pocketed && sp.path.length > 1) {
-              const minPkDist = Math.min(...pockets.map(pk => Math.hypot(sp.x - pk.x, sp.y - pk.y)));
-              if (minPkDist < 55) score += (55 - minPkDist) * 0.4;
-            }
-          });
-
-          if (score > bestScore) {
-            bestScore = score;
-            bestShot = { bx, vx, vy, res };
-          }
-        }
-      }
-    }
-
-    if (bestShot) {
-      striker.x = bestShot.bx;
-      slider.value = bestShot.bx;
-      autoPreview = bestShot.res;
-
-      if (bestShot.res.pocketedCount >= 2) {
-        showToast(`🔥 COMBO LOCKED: ${bestShot.res.pocketedCount} PUCKS TARGETED!`);
-      } else if (bestShot.res.pocketedCount === 1) {
-        showToast(`🎯 PERFECT POCKET LOCKED!`);
-      }
-
-      // Show the multi-bounce aim lines briefly before firing so user sees the lock
-      setTimeout(() => {
-        if (!state.proAuto || isMoving) return;
-        autoPreview = null;
-        striker.vx = bestShot.vx;
-        striker.vy = bestShot.vy;
+    if (isAiming) {
+      isAiming = false;
+      const dx = dragStart.x - dragCurr.x;
+      const dy = dragStart.y - dragCurr.y;
+      const pull = Math.hypot(dx, dy);
+      if (pull > 12) {
+        const eq = state.strikers.find(s => s.id === state.equippedStriker);
+        const maxSpeed = 17 + eq.force * 1.1;
+        const power = Math.min(pull * 0.23, maxSpeed);
+        const ang = Math.atan2(dy, dx);
+        striker.vx = Math.cos(ang) * power;
+        striker.vy = Math.sin(ang) * power;
         isMoving = true;
-      }, 650);
+        playClack(0.6);
+      }
+    }
+    if (luckyAiming) {
+      luckyAiming = false;
+      const dx = luckyDragStart.x - luckyDragCurr.x;
+      const dy = luckyDragStart.y - luckyDragCurr.y;
+      const pull = Math.hypot(dx, dy);
+      if (pull > 12) {
+        const power = Math.min(pull * 0.21, 19);
+        const ang = Math.atan2(dy, dx);
+        luckyStriker.vx = Math.cos(ang) * power;
+        luckyStriker.vy = Math.sin(ang) * power;
+        luckyMoving = true;
+        state.luckyShots--;
+        updateUI();
+        playClack(0.6);
+      }
     }
   }
 
@@ -1595,14 +1626,15 @@
     const targets = pucks.filter(p => p.type === 'black' || p.type === 'queen');
     const target = targets.length ? targets[Math.floor(Math.random() * targets.length)] : { x: 200, y: 200 };
     const ang = Math.atan2(target.y - striker.y, target.x - striker.x) + (Math.random() - 0.5) * 0.08;
-    const spd = 16 + Math.random() * 4;
+    const spd = 15 + Math.random() * 4;
     striker.vx = Math.cos(ang) * spd;
     striker.vy = Math.sin(ang) * spd;
     isMoving = true;
+    playClack(0.5);
   }
 
   function sendQuickChat() {
-    const msgs = ['3-4 Combo Shot! 🔥', 'Zero Tukka Mode! 😎', 'Nice Shot! 👍', 'Watch This! 🎯'];
+    const msgs = ['Nice Shot! 🔥', 'Good Luck! 👍', 'Well Played! 😎', 'Close One! 😅'];
     showToast(`${state.username}: ${msgs[Math.floor(Math.random() * msgs.length)]}`);
   }
 
@@ -1611,7 +1643,6 @@
     document.getElementById('p2-score').innerText = p2Score;
   }
 
-  /* ================= REALTIME PHYSICS STEP ================= */
   function stepPhysics() {
     if (!isMoving) return;
 
@@ -1628,10 +1659,13 @@
       if (Math.abs(b.vy) < 0.08) b.vy = 0;
       if (b.vx !== 0 || b.vy !== 0) anyMoving = true;
 
-      if (b.x - b.r < PAD) { b.x = PAD + b.r; b.vx *= -0.82; }
-      if (b.x + b.r > W - PAD) { b.x = W - PAD - b.r; b.vx *= -0.82; }
-      if (b.y - b.r < PAD) { b.y = PAD + b.r; b.vy *= -0.82; }
-      if (b.y + b.r > H - PAD) { b.y = H - PAD - b.r; b.vy *= -0.82; }
+      let wallHit = false;
+      let hitSpeed = Math.hypot(b.vx, b.vy);
+      if (b.x - b.r < PAD) { b.x = PAD + b.r; b.vx *= -0.82; wallHit = true; }
+      if (b.x + b.r > W - PAD) { b.x = W - PAD - b.r; b.vx *= -0.82; wallHit = true; }
+      if (b.y - b.r < PAD) { b.y = PAD + b.r; b.vy *= -0.82; wallHit = true; }
+      if (b.y + b.r > H - PAD) { b.y = H - PAD - b.r; b.vy *= -0.82; wallHit = true; }
+      if (wallHit && hitSpeed > 1.2) playWallThud(hitSpeed / 15);
     });
 
     for (let i = 0; i < bodies.length; i++) {
@@ -1656,19 +1690,29 @@
             a.vy += imp * ny;
             b.vx -= imp * nx;
             b.vy -= imp * ny;
+            if (Math.abs(dot) > 0.8) playClack(Math.abs(dot) / 14);
           }
         }
       }
     }
 
-    let turnPockets = 0;
     pucks = pucks.filter(p => {
       for (let pk of pockets) {
         if (Math.hypot(p.x - pk.x, p.y - pk.y) < POCKET_R) {
-          pocketedThisTurn = true;
-          turnPockets++;
-          const pts = p.type === 'queen' ? 3 : 1;
-          if (turn === 1) p1Score += pts; else p2Score += pts;
+          playPocketSound();
+          if (state.gameMode === 'Disc Pool') {
+            if (p.type === 'white') {
+              p1Score++;
+              if (turn === 1) pocketedThisTurn = true;
+            } else {
+              p2Score++;
+              if (turn === 2) pocketedThisTurn = true;
+            }
+          } else {
+            pocketedThisTurn = true;
+            const pts = p.type === 'queen' ? 3 : 1;
+            if (turn === 1) p1Score += pts; else p2Score += pts;
+          }
           updateScoreHUD();
           return false;
         }
@@ -1676,14 +1720,9 @@
       return true;
     });
 
-    if (turnPockets > 1) {
-      showToast(`🔥 MEGA COMBO! ${turnPockets} Pucks Pocketed!`);
-    } else if (turnPockets === 1) {
-      showToast('✨ Perfect Pocket! +1');
-    }
-
     for (let pk of pockets) {
       if (Math.hypot(striker.x - pk.x, striker.y - pk.y) < POCKET_R) {
+        playPocketSound();
         striker.vx = 0; striker.vy = 0;
         striker.x = 200;
         striker.y = turn === 1 ? 332 : 68;
@@ -1694,13 +1733,29 @@
     }
 
     if (!anyMoving) {
-      if (pucks.length === 0) {
-        state.coins += 1000;
-        updateUI();
-        showToast('🏆 Board Cleared! +1,000 Coins');
-        resetBoard();
+      const whitesLeft = pucks.filter(p => p.type === 'white').length;
+      const blacksLeft = pucks.filter(p => p.type === 'black').length;
+
+      if (pucks.length === 0 || (state.gameMode === 'Disc Pool' && (whitesLeft === 0 || blacksLeft === 0))) {
+        const playerWon = (state.gameMode === 'Disc Pool') ? (whitesLeft === 0) : (p1Score >= p2Score);
+        if (playerWon) {
+          state.coins += 2000;
+          state.level++;
+          updateUI();
+          playWinFanfare();
+          document.getElementById('res-icon').innerText = '🏆';
+          document.getElementById('res-title').innerText = 'VICTORY!';
+          document.getElementById('res-sub').innerText = 'You won +2,000 Coins!';
+        } else {
+          document.getElementById('res-icon').innerText = '😔';
+          document.getElementById('res-title').innerText = 'DEFEAT';
+          document.getElementById('res-sub').innerText = 'Opponent cleared their pucks first!';
+        }
+        openModal('result-modal');
+        isMoving = false;
         return;
       }
+
       if (!pocketedThisTurn) {
         turn = turn === 1 ? 2 : 1;
       }
@@ -1708,80 +1763,6 @@
     }
   }
 
-  /* ================= DRAW MULTI-BOUNCE AIM PREDICTION (LIKE SCREENSHOTS) ================= */
-  function drawPredictionOverlay(sim) {
-    if (!sim) return;
-    ctx.save();
-
-    // 1. Draw Secondary Puck Trajectories (Yellow Lines + Yellow Circles)
-    sim.simPucks.forEach(sp => {
-      if (sp.path.length > 1 && !sp.pocketed) {
-        ctx.strokeStyle = '#ffe600';
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(sp.path[0].x, sp.path[0].y);
-        for (let k = 1; k < sp.path.length; k++) ctx.lineTo(sp.path[k].x, sp.path[k].y);
-        ctx.stroke();
-
-        const last = sp.path[sp.path.length - 1];
-        ctx.fillStyle = '#ffe600';
-        ctx.beginPath();
-        ctx.arc(last.x, last.y, PUCK_R * 0.85, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-
-    // 2. Draw Pocketed Puck Trajectories (Bright Red Lines + Red Ghost Circles + Pocket Ring)
-    sim.simPucks.forEach(sp => {
-      if (sp.pocketed && sp.path.length > 1) {
-        ctx.strokeStyle = '#ff1e27';
-        ctx.lineWidth = 3.2;
-        ctx.shadowColor = 'rgba(255, 30, 39, 0.8)';
-        ctx.shadowBlur = 6;
-        ctx.beginPath();
-        ctx.moveTo(sp.path[0].x, sp.path[0].y);
-        for (let k = 1; k < sp.path.length; k++) ctx.lineTo(sp.path[k].x, sp.path[k].y);
-        ctx.stroke();
-
-        // Red Ghost Circle & Target Ring at Pocket
-        if (sp.pocketPos) {
-          ctx.fillStyle = '#ff1e27';
-          ctx.beginPath();
-          ctx.arc(sp.pocketPos.x, sp.pocketPos.y, PUCK_R * 0.9, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = '#ff1e27';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(sp.pocketPos.x, sp.pocketPos.y, POCKET_R + 2, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      }
-    });
-
-    // 3. Draw Striker Multi-Bounce Path (Crisp White Line + White Ghost Ball)
-    if (sim.strikerPath.length > 1) {
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2.8;
-      ctx.beginPath();
-      ctx.moveTo(sim.strikerPath[0].x, sim.strikerPath[0].y);
-      for (let k = 1; k < sim.strikerPath.length; k++) {
-        ctx.lineTo(sim.strikerPath[k].x, sim.strikerPath[k].y);
-      }
-      ctx.stroke();
-
-      // White Ghost Striker at end position
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(sim.strikerEnd.x, sim.strikerEnd.y, STRIKER_R * 0.82, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.restore();
-  }
-
-  /* ================= RENDER BOARD ================= */
   function drawBoard() {
     ctx.clearRect(0, 0, W, H);
 
@@ -1800,7 +1781,7 @@
     ctx.fillRect(0, H - 52, 52, 52);
     ctx.fillRect(W - 52, H - 52, 52, 52);
 
-    // Inner Playing Surface
+    // Inner Teak Wood Surface
     const woodGrad = ctx.createRadialGradient(200, 200, 20, 200, 200, 250);
     woodGrad.addColorStop(0, '#f3cfa0');
     woodGrad.addColorStop(1, '#d49d62');
@@ -1828,7 +1809,6 @@
       ctx.stroke();
     }
 
-    // Watermark
     ctx.fillStyle = 'rgba(122, 62, 22, 0.22)';
     ctx.font = '800 13px Poppins';
     ctx.textAlign = 'center';
@@ -1890,41 +1870,34 @@
       ctx.restore();
     });
 
-    // Manual Drag Multi-Bounce Aim Prediction
-    if (isAiming && state.proAim) {
+    // Clean Carrom Disc Pool Aim Guideline
+    if (isAiming) {
       const dx = dragStart.x - dragCurr.x;
       const dy = dragStart.y - dragCurr.y;
       const pull = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx);
+      const eq = state.strikers.find(s => s.id === state.equippedStriker);
+      const aimLen = 65 + eq.aim * 14;
 
-      // Pull-back dotted tail & power circle
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+      // Power ring around striker
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(striker.x, striker.y, Math.min(pull, 65), 0, Math.PI * 2);
+      ctx.arc(striker.x, striker.y, Math.min(pull, 60), 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.setLineDash([4, 5]);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-      ctx.beginPath();
-      ctx.moveTo(striker.x, striker.y);
-      ctx.lineTo(dragCurr.x, dragCurr.y);
-      ctx.stroke();
-      ctx.restore();
-
+      // Single crisp dotted aim line
       if (pull > 12) {
-        const eq = state.strikers.find(s => s.id === state.equippedStriker);
-        const maxSpeed = 18 + eq.force * 1.1;
-        const power = Math.min(pull * 0.24, maxSpeed);
-        const ang = Math.atan2(dy, dx);
-        const sim = simulateShot(striker.x, striker.y, Math.cos(ang) * power, Math.sin(ang) * power, 130);
-        drawPredictionOverlay(sim);
+        ctx.setLineDash([5, 6]);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(striker.x, striker.y);
+        ctx.lineTo(striker.x + Math.cos(ang) * aimLen, striker.y + Math.sin(ang) * aimLen);
+        ctx.stroke();
       }
-    }
-
-    // Autoplay Lock Preview Overlay
-    if (autoPreview && state.proAim) {
-      drawPredictionOverlay(autoPreview);
+      ctx.restore();
     }
 
     // Draw Equipped Striker
@@ -1944,12 +1917,205 @@
     ctx.restore();
   }
 
-  function gameLoop() {
-    stepPhysics();
-    drawBoard();
-    requestAnimationFrame(gameLoop);
+  /* ================= 2. LUCKY SHOT MINI-GAME ENGINE (NO AIM GUIDE, NO AUTOPLAY) ================= */
+  const luckyCanvas = document.getElementById('luckyCanvas');
+  const lCtx = luckyCanvas.getContext('2d');
+  const luckySlider = document.getElementById('lucky-slider');
+
+  let luckyTarget = { x: 145, y: 140, rOuter: 68, rMid: 42, rCenter: 18 };
+  let goldPuck = { x: 185, y: 235, vx: 0, vy: 0, r: 12 };
+  let luckyStriker = { x: 200, y: 332, vx: 0, vy: 0, r: 15 };
+  let luckyMoving = false;
+  let luckyAiming = false;
+  let luckyDragStart = null, luckyDragCurr = null;
+
+  function openLuckyShot() {
+    if (state.luckyShots <= 0) state.luckyShots = 3; // Refill demo shots
+    resetLuckyBoard();
+    switchScreen('lucky-screen');
   }
-  gameLoop();
+
+  function resetLuckyBoard() {
+    luckyMoving = false;
+    luckyAiming = false;
+    luckyTarget.x = 125 + Math.random() * 150;
+    luckyTarget.y = 115 + Math.random() * 55;
+    goldPuck = { x: 165 + Math.random() * 70, y: 230, vx: 0, vy: 0, r: 12 };
+    luckyStriker = { x: 200, y: 332, vx: 0, vy: 0, r: 15 };
+    luckySlider.value = 200;
+  }
+
+  luckySlider.addEventListener('input', () => {
+    if (!luckyMoving) luckyStriker.x = parseFloat(luckySlider.value);
+  });
+
+  luckyCanvas.addEventListener('mousedown', e => startAim(e, true));
+  luckyCanvas.addEventListener('touchstart', e => startAim(e, true), { passive: false });
+
+  function stepLuckyPhysics() {
+    if (!luckyMoving) return;
+
+    let any = false;
+    [luckyStriker, goldPuck].forEach(b => {
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vx *= 0.982;
+      b.vy *= 0.982;
+      if (Math.abs(b.vx) < 0.08) b.vx = 0;
+      if (Math.abs(b.vy) < 0.08) b.vy = 0;
+      if (b.vx !== 0 || b.vy !== 0) any = true;
+
+      let hit = false;
+      if (b.x - b.r < PAD) { b.x = PAD + b.r; b.vx *= -0.82; hit = true; }
+      if (b.x + b.r > W - PAD) { b.x = W - PAD - b.r; b.vx *= -0.82; hit = true; }
+      if (b.y - b.r < PAD) { b.y = PAD + b.r; b.vy *= -0.82; hit = true; }
+      if (b.y + b.r > H - PAD) { b.y = H - PAD - b.r; b.vy *= -0.82; hit = true; }
+      if (hit) playWallThud(0.4);
+    });
+
+    // Collision between striker and Gold Puck
+    const dx = goldPuck.x - luckyStriker.x;
+    const dy = goldPuck.y - luckyStriker.y;
+    const dist = Math.hypot(dx, dy);
+    const minD = goldPuck.r + luckyStriker.r;
+    if (dist < minD && dist > 0) {
+      const nx = dx / dist, ny = dy / dist;
+      const ov = minD - dist;
+      luckyStriker.x -= nx * ov * 0.5; luckyStriker.y -= ny * ov * 0.5;
+      goldPuck.x += nx * ov * 0.5; goldPuck.y += ny * ov * 0.5;
+
+      const dvx = goldPuck.vx - luckyStriker.vx;
+      const dvy = goldPuck.vy - luckyStriker.vy;
+      const dot = dvx * nx + dvy * ny;
+      if (dot < 0) {
+        const imp = dot * 0.95;
+        luckyStriker.vx += imp * nx; luckyStriker.vy += imp * ny;
+        goldPuck.vx -= imp * nx; goldPuck.vy -= imp * ny;
+        playClack(0.9);
+      }
+    }
+
+    if (!any) {
+      luckyMoving = false;
+      const dTarget = Math.hypot(goldPuck.x - luckyTarget.x, goldPuck.y - luckyTarget.y);
+      if (dTarget <= luckyTarget.rCenter) {
+        state.gems += 2500;
+        updateUI();
+        playWinFanfare();
+        showToast('🎯 BULLSEYE! Won +2,500 Gems! 💎');
+      } else if (dTarget <= luckyTarget.rMid) {
+        state.gems += 800;
+        updateUI();
+        playWinFanfare();
+        showToast('🔥 RED RING! Won +800 Gems! 💎');
+      } else if (dTarget <= luckyTarget.rOuter) {
+        state.gems += 100;
+        updateUI();
+        playWinFanfare();
+        showToast('✨ GREEN RING! Won +100 Gems! 💎');
+      } else {
+        showToast('Missed the target! Try again.');
+      }
+
+      setTimeout(() => {
+        if (state.luckyShots > 0) resetLuckyBoard();
+        else switchScreen('home-screen');
+      }, 1300);
+    }
+  }
+
+  function drawLuckyBoard() {
+    lCtx.clearRect(0, 0, W, H);
+
+    // Purple & Gold Lucky Frame
+    const fGrad = lCtx.createLinearGradient(0, 0, W, H);
+    fGrad.addColorStop(0, '#5a189a');
+    fGrad.addColorStop(1, '#240046');
+    lCtx.fillStyle = fGrad;
+    lCtx.fillRect(0, 0, W, H);
+
+    lCtx.fillStyle = '#ffd166';
+    lCtx.fillRect(0, 0, 50, 50);
+    lCtx.fillRect(W - 50, 0, 50, 50);
+    lCtx.fillRect(0, H - 50, 50, 50);
+    lCtx.fillRect(W - 50, H - 50, 50, 50);
+
+    // Royal Purple Inner Surface
+    const bGrad = lCtx.createRadialGradient(200, 200, 20, 200, 200, 250);
+    bGrad.addColorStop(0, '#7b2cbf');
+    bGrad.addColorStop(1, '#3c096c');
+    lCtx.fillStyle = bGrad;
+    lCtx.beginPath();
+    lCtx.roundRect(PAD, PAD, W - PAD * 2, H - PAD * 2, 12);
+    lCtx.fill();
+
+    // Baseline
+    lCtx.strokeStyle = 'rgba(255, 209, 102, 0.45)';
+    lCtx.lineWidth = 2;
+    lCtx.beginPath(); lCtx.moveTo(76, 332); lCtx.lineTo(324, 332); lCtx.stroke();
+
+    // 3-Ring Bullseye Target (Green -> Red -> Gold)
+    // Outer Green Ring (100 Gems)
+    lCtx.fillStyle = 'rgba(46, 196, 182, 0.35)';
+    lCtx.beginPath(); lCtx.arc(luckyTarget.x, luckyTarget.y, luckyTarget.rOuter, 0, Math.PI * 2); lCtx.fill();
+    lCtx.strokeStyle = '#2ec4b6'; lCtx.lineWidth = 2.5; lCtx.stroke();
+
+    // Middle Red Ring (800 Gems)
+    lCtx.fillStyle = 'rgba(239, 35, 60, 0.48)';
+    lCtx.beginPath(); lCtx.arc(luckyTarget.x, luckyTarget.y, luckyTarget.rMid, 0, Math.PI * 2); lCtx.fill();
+    lCtx.strokeStyle = '#ff4d6d'; lCtx.lineWidth = 2.5; lCtx.stroke();
+
+    // Center Gold Bullseye (2500 Gems)
+    lCtx.fillStyle = 'rgba(255, 209, 102, 0.85)';
+    lCtx.beginPath(); lCtx.arc(luckyTarget.x, luckyTarget.y, luckyTarget.rCenter, 0, Math.PI * 2); lCtx.fill();
+    lCtx.strokeStyle = '#ffffff'; lCtx.lineWidth = 2; lCtx.stroke();
+
+    // Gold Puck
+    lCtx.save();
+    lCtx.shadowColor = 'rgba(255, 209, 102, 0.8)';
+    lCtx.shadowBlur = 10;
+    const gGrad = lCtx.createRadialGradient(goldPuck.x - 3, goldPuck.y - 3, 2, goldPuck.x, goldPuck.y, goldPuck.r);
+    gGrad.addColorStop(0, '#fff3b0');
+    gGrad.addColorStop(1, '#f59e0b');
+    lCtx.fillStyle = gGrad;
+    lCtx.beginPath(); lCtx.arc(goldPuck.x, goldPuck.y, goldPuck.r, 0, Math.PI * 2); lCtx.fill();
+    lCtx.strokeStyle = '#fff'; lCtx.lineWidth = 1.5; lCtx.stroke();
+    lCtx.restore();
+
+    // Power Circle ONLY (No Aim Guideline in Lucky Shot!)
+    if (luckyAiming) {
+      const pull = Math.hypot(luckyDragStart.x - luckyDragCurr.x, luckyDragStart.y - luckyDragCurr.y);
+      lCtx.strokeStyle = 'rgba(255, 209, 102, 0.65)';
+      lCtx.lineWidth = 2;
+      lCtx.beginPath();
+      lCtx.arc(luckyStriker.x, luckyStriker.y, Math.min(pull, 60), 0, Math.PI * 2);
+      lCtx.stroke();
+    }
+
+    // Draw Striker
+    const eq = state.strikers.find(s => s.id === state.equippedStriker);
+    lCtx.save();
+    lCtx.fillStyle = eq.color;
+    lCtx.beginPath(); lCtx.arc(luckyStriker.x, luckyStriker.y, luckyStriker.r, 0, Math.PI * 2); lCtx.fill();
+    lCtx.strokeStyle = '#ffd166'; lCtx.lineWidth = 2.5; lCtx.stroke();
+    lCtx.font = '14px sans-serif'; lCtx.textAlign = 'center'; lCtx.textBaseline = 'middle';
+    lCtx.fillText(eq.icon, luckyStriker.x, luckyStriker.y + 1);
+    lCtx.restore();
+  }
+
+  /* ================= MAIN ANIMATION LOOP ================= */
+  function loop() {
+    if (document.getElementById('game-screen').classList.contains('active')) {
+      stepPhysics();
+      drawBoard();
+    }
+    if (document.getElementById('lucky-screen').classList.contains('active')) {
+      stepLuckyPhysics();
+      drawLuckyBoard();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
 </script>
 </body>
 </html>
